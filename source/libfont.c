@@ -7,7 +7,6 @@
 #include <string.h>
 #include <stdarg.h>
 #include <stdlib.h>
-#include <zlib.h>
 
 #include "types.h"
 #include "libfont.h"

@@ -192,7 +192,7 @@ int Render_String_UTF8(u16 * bitmap, int w, int h, u8 *string, int sw, int sh)
 
 typedef struct ttf_dyn {
     u32 ttf;
-    SDL_Texture *text[2];
+    SDL_Texture *text;          // white; tinted when drawn (NULL: ASCII in the atlas)
     u32 r_use;
     u16 y_start;
     u16 width;
@@ -371,10 +371,8 @@ static void flush_glyphs(void)
 
 static void queue_glyph(int slot, float x, float y, float w, float h, u32 rgba)
 {
-    // black (shadows) when the color's RGB is 0, white otherwise: as the old
-    // black and white textures with the alpha mod
-    u8 c = (rgba & 0xFFFFFF00) ? 0xFF : 0;
-    SDL_Color color = { c, c, c, RGBA_A(rgba) };
+    // the glyphs are white: the vertex colour gives the text its colour
+    SDL_Color color = { RGBA_R(rgba), RGBA_G(rgba), RGBA_B(rgba), RGBA_A(rgba) };
     // the slot's exact edges: with nearest sampling (SDL's default scale
     // quality) these are the same texels the old per-glyph texture gave
     float u0 = (float)((slot % ATLAS_COLS) * TEX_SZ) / ATLAS_W;
@@ -409,6 +407,8 @@ static void DrawTextBox_ttf(SDL_Texture* bitmap, float x, float y, float z, floa
         .h = h,
     };
 
+    // the glyph is white: the colour mod gives the text its colour
+    SDL_SetTextureColorMod(bitmap, RGBA_R(rgba), RGBA_G(rgba), RGBA_B(rgba));
 	SDL_SetTextureAlphaMod(bitmap, RGBA_A(rgba));
     SDL_RenderCopyF(renderer, bitmap, NULL, &dest);
 }
@@ -560,17 +560,14 @@ int display_ttf_string(int posx, int posy, const char *string, u32 color, u32 bk
 
                 ww += slot->bitmap.width;
                 }
-                // a reused slot still has the textures of the character it held
-                if(ttf_font_datas[l].text[0]) SDL_DestroyTexture(ttf_font_datas[l].text[0]);
-                if(ttf_font_datas[l].text[1]) SDL_DestroyTexture(ttf_font_datas[l].text[1]);
+                // a reused slot still has the texture of the character it held
+                if(ttf_font_datas[l].text) SDL_DestroyTexture(ttf_font_datas[l].text);
 
-                // ASCII goes in the atlas (own textures only if that fails)
-                if(l < 128 && atlas_store(l, bitmap)) {
-                    ttf_font_datas[l].text[0] = ttf_font_datas[l].text[1] = NULL;
-                } else {
-                    ttf_font_datas[l].text[0] = create_texture(bitmap, 0x000000FF);
-                    ttf_font_datas[l].text[1] = create_texture(bitmap, 0xFFFFFFFF);
-                }
+                // ASCII goes in the atlas (its own white texture only if that fails)
+                if(l < 128 && atlas_store(l, bitmap))
+                    ttf_font_datas[l].text = NULL;
+                else
+                    ttf_font_datas[l].text = create_texture(bitmap, 0xFFFFFFFF);
             }
             else continue;
         }
@@ -604,11 +601,11 @@ int display_ttf_string(int posx, int posy, const char *string, u32 color, u32 bk
 
             float gy = (float) (Win_Y_ttf + posy) + ((float) ttf_font_datas[l].y_start * sh) * 0.015625f;
 
-            if (l < 128 && !ttf_font_datas[l].text[1])
+            if (l < 128 && !ttf_font_datas[l].text)
                 queue_glyph(l, gx, gy, (float) sw, (float) sh, color);
             else {
                 flush_glyphs();
-                DrawTextBox_ttf(ttf_font_datas[l].text[((color & 0xFFFFFF00) != 0)], gx, gy,
+                DrawTextBox_ttf(ttf_font_datas[l].text, gx, gy,
                 Z_ttf, (float) sw, (float) sh, color, 0.99f, 0.99f);
             }
         }

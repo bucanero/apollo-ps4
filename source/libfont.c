@@ -458,9 +458,8 @@ static void flush_chars(void)
 
 static void queue_char(const struct t_font_description *fnt, u8 chr, int x, int y, int dw, int dh, u32 rgba)
 {
-    // black when the color's RGB is 0, white otherwise (as the old black and white textures)
-    u8 c = (rgba & 0xFFFFFF00) ? 0xFF : 0;
-    SDL_Color color = { c, c, c, RGBA_A(rgba) };
+    // the glyphs are white: the vertex colour gives the text its colour
+    SDL_Color color = { RGBA_R(rgba), RGBA_G(rgba), RGBA_B(rgba), RGBA_A(rgba) };
     int slot = chr - fnt->first_char;
     float u0 = (float)((slot % fnt->atlas_cols) * (fnt->w + 1)) / fnt->atlas_w;
     float v0 = (float)((slot / fnt->atlas_cols) * (fnt->h + 1)) / fnt->atlas_h;

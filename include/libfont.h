@@ -8,8 +8,6 @@
 
 #include "menu.h"
 
-/* NOTE: LIBFONT is thinkin to work with Tiny3D 2D mode: you need to call tiny3d_Project2D() before to work with draw functions */
-
 // max number of special characters
 
 #define MAX_SPECIAL_CHARS	0x20
@@ -27,26 +25,10 @@ void ResetFont();
 at chr 32 and finish iat chr 255 and other font starts at 0 and finish at 254. fonts can have one depth of 1, 2, 4, 8 bits (used as pixel intensity)
 to create smooth fonts and you can select the byte order (some fonts can use bit 7 as first pixel or bit 0) .
 
-w and h must be 8, 16, 32, .....
-
-It receive one RSX texture pointer and return the texture pointer increased and aligned to 16 bytes think to use this pointer to build the next
-RSX texture.
+The characters go in one texture (an atlas). texture is not used: it's returned unchanged.
 */
 
 u8 * AddFontFromBitmapArray(u8 *font, u8 *texture, u8 first_char, u8 last_char, int w, int h, int bits_per_pixel, int byte_order);
-
-/* 
-add one bitmap font creating it from True Type Fonts. You can define the font range with first_char and last_char in the range 0 to 255
-w and h must be 8, 16, 32, .....
-
-The callback is used to create the font externally (it don't need to use freetype library directly)
-
-It receive one RSX texture pointer and return the texture pointer increased and aligned to 16 bytes think to use this pointer to build the next
-RSX texture.
-*/
-
-u8 * AddFontFromTTF(u8 *texture, u8 first_char, u8 last_char, int w, int h, 
-    void (* ttf_callback) (u8 chr, u8 * bitmap, short *w, short *h, short *y_correction));
 
 /* function to select the current font to use (the first is 0. if you select an undefined font, it uses font 0) */
 
@@ -120,7 +102,5 @@ float DrawString(float x, float y, const char *str);
 
 float DrawFormatString(float x, float y, char *format, ...);
 float DrawFormatStringMono(float x, float y, char *format, ...);
-
-//int LoadImageFontEntry(const uint8_t* rawData, uint16_t unicodeId, pngData* texture);
 
 #endif

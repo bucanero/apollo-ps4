@@ -192,12 +192,15 @@ jobs:
       working-directory: s3mplay
       run: make -f Makefile.ps4 install
 
+    # the library and the headers its build generates (SDL_config.h, SDL_revision.h)
     - name: Cache SDL2
       id: cache-sdl2
       uses: actions/cache@v4
       with:
-        path: ${{ env.sdl_path }}/orbis/libSDL2.a
-        key: ${{ runner.os }}-sdl2
+        path: |
+          ${{ env.sdl_path }}/orbis/libSDL2.a
+          ${{ env.sdl_path }}/orbis/include
+        key: ${{ runner.os }}-sdl2-headers
 
     - name: Install SDL2 library
       if: steps.cache-sdl2.outputs.cache-hit != 'true'
@@ -225,6 +228,9 @@ jobs:
     - name: Copy cached libraries
       run: |
         cp ${sdl_path}/orbis/libSDL2.a "${OO_PS4_TOOLCHAIN}/lib"
+        # SDL-PS4's headers (2.0.18) replace the toolchain's older SDL 2.0.9 ones
+        cp ${sdl_path}/include/*.h "${OO_PS4_TOOLCHAIN}/include/SDL2/"
+        cp ${sdl_path}/orbis/include/*.h "${OO_PS4_TOOLCHAIN}/include/SDL2/"
         cp ${curl_path}/orbis/lib/libcurl.a "${OO_PS4_TOOLCHAIN}/lib"
         cp -R ${curl_path}/include/curl "${OO_PS4_TOOLCHAIN}/include/"
 

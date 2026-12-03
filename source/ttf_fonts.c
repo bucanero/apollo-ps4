@@ -169,7 +169,9 @@ static SDL_Texture* get_atlas(void)
     if (atlas)
         return atlas;
 
-    atlas = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ABGR8888, SDL_TEXTUREACCESS_STATIC, ATLAS_W, ATLAS_H);
+    // ARGB8888, the format SDL_CreateTextureFromSurface() gives every other texture
+    // here: with ABGR8888, SDL-PS4's GLES2 renderer draws the glyphs as solid boxes
+    atlas = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STATIC, ATLAS_W, ATLAS_H);
     if (!atlas)
         return NULL;
 

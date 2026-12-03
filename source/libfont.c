@@ -192,7 +192,9 @@ u8 * AddFontFromBitmapArray(u8 *font, u8 *texture, u8 first_char, u8 last_char, 
         }
     }
 
-    fnt->atlas = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ABGR8888, SDL_TEXTUREACCESS_STATIC, fnt->atlas_w, fnt->atlas_h);
+    // ARGB8888, the format SDL_CreateTextureFromSurface() gives every other texture
+    // here: with ABGR8888, SDL-PS4's GLES2 renderer draws the glyphs as solid boxes
+    fnt->atlas = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STATIC, fnt->atlas_w, fnt->atlas_h);
     if (fnt->atlas) {
         SDL_SetTextureBlendMode(fnt->atlas, SDL_BLENDMODE_BLEND);
         SDL_UpdateTexture(fnt->atlas, NULL, pixels, fnt->atlas_w * sizeof(u32));

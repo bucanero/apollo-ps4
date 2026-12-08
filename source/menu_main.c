@@ -129,8 +129,11 @@ static code_entry_t* LoadOnlineSaveDetails(void)
 				break;
 			}
 
+	char url[256];
+
 	asprintf(&centry->codes, "Game: %s\nTitle ID: %s\nFile: %s\n%s%s\n----- Details -----\n%s\n",
-		selected_entry->name, selected_entry->title_id, selected_centry->file, selected_entry->path, selected_centry->file, centry->file);
+		selected_entry->name, selected_entry->title_id, selected_centry->file,
+		url_to_display(selected_entry->path, url, sizeof(url)), selected_centry->file, centry->file);
 	free(centry->file);
 	centry->file = NULL;
 

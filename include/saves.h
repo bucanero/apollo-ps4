@@ -311,6 +311,7 @@ void ftp_init(void);
 void ftp_end(void);
 int ftp_download(const char* url, const char* filename, const char* local_dst, int show_progress);
 int ftp_upload(const char* local_file, const char* url, const char* filename, int show_progress);
+const char* url_to_display(const char* url, char* buf, size_t size);
 
 int extract_7zip(const char* zip_file, const char* dest_path);
 int extract_rar(const char* rar_file, const char* dest_path);

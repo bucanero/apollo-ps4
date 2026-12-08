@@ -8,6 +8,8 @@
 #include "menu_gui.h"
 #include "libfont.h"
 
+#define _i18n(str) (str)
+
 #define FONT_W  64
 #define FONT_H  62
 #define STEP_X  -4         // horizontal displacement
@@ -18,17 +20,17 @@ static char user_id_str[9] = "00000000";
 static char psid_str[] = "0000000000000000 0000000000000000";
 static char account_id_str[] = "0000000000000000";
 
-const char * menu_about_strings[] = { "Bucanero", "Developer",
+const char * menu_about_strings[] = { "Bucanero", _i18n("Developer"),
 									"", "",
-									"PS3", "credits",
-									"Berion", "GUI design",
-									"Dnawrkshp", "Artemis code",
+									"PS3", _i18n("credits"),
+									"Berion", _i18n("GUI design"),
+									"Dnawrkshp", _i18n("Artemis code"),
 									"aldostools", "Bruteforce Save Data",
 									NULL };
 
-const char * menu_about_strings_project[] = { "User ID", user_id_str,
-											"Account ID", account_id_str,
-											"Console PSID", psid_str,
+const char * menu_about_strings_project[] = { _i18n("User ID"), user_id_str,
+											_i18n("Account ID"), account_id_str,
+											_i18n("Console PSID"), psid_str,
 											NULL };
 
 /***********************************************************************
@@ -36,31 +38,36 @@ const char * menu_about_strings_project[] = { "User ID", user_id_str,
 ***********************************************************************/
 static void draw_sinetext(int y, const char* string)
 {
-    int x = sx;       // every call resets the initial x
-    int sl = strlen(string);
-    char tmp[2] = {0, 0};
-    float amp;
+    int x = sx;
+    int characters = 0;
+    const char *text = _(string);
+    int translated = strcmp(text, string) != 0;
 
     SetFontSize(FONT_W, FONT_H);
-    for(int i = 0; i < sl; i++)
+    while (*text)
     {
-        amp = sinf(x      // testing sinf() from math.h
-                 * 0.01)  // it turns out in num of bends
-                 * 10;    // +/- vertical bounds over y
+        char glyph[5] = {0};
+        size_t length = 1;
+        while (length < 4 && ((unsigned char)text[length] & 0xC0) == 0x80)
+            length++;
 
-        if(x > 0 && x < SCREEN_WIDTH - FONT_W)
+        memcpy(glyph, text, length);
+        if (x > 0 && x < SCREEN_WIDTH - FONT_W)
         {
-            tmp[0] = string[i];
-            DrawStringMono(x, y + amp, tmp);
+            float amp = sinf(x * 0.01f) * 10;
+            if (translated)
+                DrawString(x, y + amp, glyph);
+            else
+                DrawStringMono(x, y + amp, glyph);
         }
 
+        text += length;
+        characters++;
         x += FONT_W;
     }
 
-    //* Move string by defined step
     sx += STEP_X;
-
-    if(sx + (sl * FONT_W) < 0)           // horizontal bound, then loop
+    if (sx + (characters * FONT_W) < 0)
         sx = SCREEN_WIDTH + FONT_W;
 }
 
@@ -84,7 +91,7 @@ static void _draw_AboutMenu(u8 alpha)
 	SetCurrentFont(font_adonais_regular);
 	SetFontColor(APP_FONT_MENU_COLOR | alpha, 0);
 	SetFontSize(APP_FONT_SIZE_JARS);
-	DrawStringMono(0, 220, "PlayStation 4 version");
+	DrawStringLocalized(0, 220, _i18n("PlayStation 4 version"), SCREEN_WIDTH - 100);
     
     for (cnt = 0; menu_about_strings[cnt] != NULL; cnt += 2)
     {
@@ -92,7 +99,7 @@ static void _draw_AboutMenu(u8 alpha)
 		DrawStringMono((SCREEN_WIDTH / 2) - 20, 280 + (cnt * 20), menu_about_strings[cnt]);
         
 		SetFontAlign(FONT_ALIGN_LEFT);
-		DrawStringMono((SCREEN_WIDTH / 2) + 20, 280 + (cnt * 20), menu_about_strings[cnt + 1]);
+		DrawStringLocalized((SCREEN_WIDTH / 2) + 20, 280 + (cnt * 20), menu_about_strings[cnt + 1], SCREEN_WIDTH / 2 - 70);
     }
 
 	DrawTexture(&menu_textures[help_png_index], help_png_x, 300 + (cnt * 22), 0, help_png_w, 220, 0xFFFFFF00 | alp2);
@@ -107,7 +114,7 @@ static void _draw_AboutMenu(u8 alpha)
 	for (cnt = 0; menu_about_strings_project[cnt] != NULL; cnt += 2)
 	{
 		SetFontAlign(FONT_ALIGN_RIGHT);
-		DrawString((SCREEN_WIDTH / 2) - 10, 250 + ((cnt + off) * 22), menu_about_strings_project[cnt]);
+		DrawString((SCREEN_WIDTH / 2) - 10, 250 + ((cnt + off) * 22), _(menu_about_strings_project[cnt]));
 
 		SetFontAlign(FONT_ALIGN_LEFT);
 		DrawString((SCREEN_WIDTH / 2) + 10, 250 + ((off + cnt) * 22), menu_about_strings_project[cnt + 1]);
@@ -117,7 +124,7 @@ static void _draw_AboutMenu(u8 alpha)
 	SetCurrentFont(font_adonais_regular);
 	SetFontColor(APP_FONT_MENU_COLOR | alp2, 0);
 	SetFontSize(APP_FONT_SIZE_JARS);
-	DrawStringMono(0, 890, "in memory of Leon & Luna");
+	DrawStringLocalized(0, 890, _i18n("in memory of Leon & Luna"), SCREEN_WIDTH - 100);
 	SetFontAlign(FONT_ALIGN_LEFT);
 }
 
@@ -127,7 +134,7 @@ static void _draw_LeonLuna(void)
 	DrawTexture(&menu_textures[help_png_index], 0, 840, 0, SCREEN_WIDTH + 20, 100, 0xFFFFFF00 | 0xFF);
 
 	SetFontColor(APP_FONT_MENU_COLOR | 0xFF, 0);
-	draw_sinetext(860, "... in memory of Leon & Luna - may your days be filled with eternal joy ...");
+	draw_sinetext(860, _i18n("... in memory of Leon & Luna - may your days be filled with eternal joy ..."));
 }
 
 void Draw_AboutMenu_Ani(void)

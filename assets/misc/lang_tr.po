@@ -1,0 +1,1389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Apollo Save Tool\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-02 13:16+0000\n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: Qoder\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Qoder\n"
+"X-Poedit-Basepath: source\n"
+"X-Poedit-KeywordsList: _;_i18n\n"
+"X-Poedit-SearchPath-0: .\n"
+
+#: exec_cmd.c:52 exec_cmd.c:104 exec_cmd.c:156 exec_cmd.c:547 exec_cmd.c:895
+#: exec_cmd.c:985 exec_cmd.c:1400 exec_cmd.c:1676
+msgid "Error! Export folder is not available:"
+msgstr "Hata! Şu dışa aktarma klasörüne erişilemiyor:"
+
+#: exec_cmd.c:58 exec_cmd.c:224
+msgid "Error downloading save game from:"
+msgstr "Şu konumdan oyun kaydı indirilirken hata oluştu:"
+
+#: exec_cmd.c:63 exec_cmd.c:279
+msgid "Save game successfully downloaded to:"
+msgstr "Oyun kaydı şu konuma başarıyla indirildi:"
+
+#: exec_cmd.c:65 exec_cmd.c:235 exec_cmd.c:270
+msgid "Error extracting save game!"
+msgstr "Oyun kaydı arşivden çıkarılırken hata oluştu!"
+
+#: exec_cmd.c:108
+msgid "Exporting save game..."
+msgstr "Oyun kaydı dışa aktarılıyor..."
+
+#: exec_cmd.c:136
+msgid "Error! Can't export save game to:"
+msgstr "Hata! Oyun kaydı şu konuma dışa aktarılamadı:"
+
+#: exec_cmd.c:140 exec_cmd.c:1691
+msgid "Zip file successfully saved to:"
+msgstr "Zip dosyası şu konuma başarıyla kaydedildi:"
+
+#: exec_cmd.c:150 exec_cmd.c:385
+msgid "Copy operation cancelled!"
+msgstr "Kopyalama işlemi iptal edildi!"
+
+#: exec_cmd.c:150 exec_cmd.c:385
+msgid "Same source and destination."
+msgstr "Kaynak ve hedef aynı."
+
+#: exec_cmd.c:160
+msgid "Copying files..."
+msgstr "Dosyalar kopyalanıyor..."
+
+#: exec_cmd.c:169 exec_cmd.c:394
+msgid "Files successfully copied to:"
+msgstr "Dosyalar şu konuma başarıyla kopyalandı:"
+
+#: exec_cmd.c:171
+msgid "Error! Can't copy save game to:"
+msgstr "Hata! Oyun kaydı şu konuma kopyalanamadı:"
+
+#: exec_cmd.c:250 exec_cmd.c:639
+msgid "Save game already exists:"
+msgstr "Şu oyun kaydı zaten var:"
+
+#: exec_cmd.c:250 exec_cmd.c:639
+msgid "Overwrite?"
+msgstr "Üzerine yazılsın mı?"
+
+#: exec_cmd.c:255
+msgid "Error mounting save game folder!"
+msgstr "Oyun kaydı klasörü bağlanırken hata oluştu!"
+
+#: exec_cmd.c:261
+msgid "Error creating save game folder!"
+msgstr "Oyun kaydı klasörü oluşturulurken hata oluştu!"
+
+#: exec_cmd.c:281
+msgid "Error! Can't update save game:"
+msgstr "Hata! Şu oyun kaydı güncellenemedi:"
+
+#: exec_cmd.c:389
+msgid "Copying save game..."
+msgstr "Oyun kaydı kopyalanıyor..."
+
+#: exec_cmd.c:396
+msgid "Error! Can't copy Save-game folder:"
+msgstr "Hata! Şu oyun kaydı klasörü kopyalanamadı:"
+
+#: exec_cmd.c:407 exec_cmd.c:899
+msgid "Copying all saves..."
+msgstr "Tüm oyun kayıtları kopyalanıyor..."
+
+#: exec_cmd.c:425
+msgid "Saves copied to HDD"
+msgstr "Oyun kayıtları HDD'ye kopyalandı"
+
+#: exec_cmd.c:461
+msgid "All files extracted to:"
+msgstr "Tüm dosyalar şu konuma çıkarıldı:"
+
+#: exec_cmd.c:463
+#, c-format
+msgid "Error: %s couldn't be extracted"
+msgstr "Hata: %s arşivden çıkarılamadı"
+
+#: exec_cmd.c:476
+msgid "Error! Keystone file is not available:"
+msgstr "Hata! Şu keystone dosyasına erişilemiyor:"
+
+#: exec_cmd.c:485
+msgid "keystone fingerprint:"
+msgstr "keystone parmak izi:"
+
+#: exec_cmd.c:505 exec_cmd.c:1567
+msgid "Applying changes..."
+msgstr "Değişiklikler uygulanıyor..."
+
+#: exec_cmd.c:534
+msgid "Trophies successfully updated!"
+msgstr "Kupalar başarıyla güncellendi!"
+
+#: exec_cmd.c:536
+msgid "Error! Couldn't update trophies"
+msgstr "Hata! Kupalar güncellenemedi"
+
+#: exec_cmd.c:551
+msgid "Exporting Trophies..."
+msgstr "Kupalar dışa aktarılıyor..."
+
+#: exec_cmd.c:569
+msgid "Trophies successfully saved to:"
+msgstr "Kupalar şu konuma başarıyla kaydedildi:"
+
+#: exec_cmd.c:580
+msgid "Dumping all fingerprints..."
+msgstr "Tüm parmak izleri dışa aktarılıyor..."
+
+#: exec_cmd.c:605
+msgid "All fingerprints dumped to:"
+msgstr "Tüm parmak izleri şu konuma dışa aktarıldı:"
+
+#: exec_cmd.c:614
+msgid "Enter the Account ID"
+msgstr "Hesap kimliğini girin"
+
+#: exec_cmd.c:619
+msgid "Error! Account ID is not valid"
+msgstr "Hata! Hesap kimliği geçerli değil"
+
+#: exec_cmd.c:626
+msgid "Error! Couldn't activate user account"
+msgstr "Hata! Kullanıcı hesabı etkinleştirilemedi"
+
+#: exec_cmd.c:630
+msgid "Account successfully activated!"
+msgstr "Hesap başarıyla etkinleştirildi!"
+
+#: exec_cmd.c:630
+msgid "A system reboot is required"
+msgstr "Sistemin yeniden başlatılması gerekiyor"
+
+#: exec_cmd.c:645
+msgid "Encrypted save copied successfully!"
+msgstr "Şifreli oyun kaydı başarıyla kopyalandı!"
+
+#: exec_cmd.c:649
+msgid "Error: can't create HDD save"
+msgstr "Hata: HDD'de oyun kaydı oluşturulamadı"
+
+#: exec_cmd.c:653 exec_cmd.c:657
+msgid "Error: can't copy file"
+msgstr "Hata: Dosya kopyalanamadı"
+
+#: exec_cmd.c:661
+msgid "Error! Can't mount encrypted save."
+msgstr "Hata! Şifreli oyun kaydı bağlanamadı."
+
+#: exec_cmd.c:661
+msgid "(incompatible save-game firmware version)"
+msgstr "(oyun kaydının sistem yazılımı sürümü uyumsuz)"
+
+#: exec_cmd.c:665
+#, c-format
+msgid "Error: can't copy save %s"
+msgstr "Hata: %s oyun kaydı kopyalanamadı"
+
+#: exec_cmd.c:686
+msgid "Keystone successfully copied to:"
+msgstr "keystone şu konuma başarıyla kopyalandı:"
+
+#: exec_cmd.c:688
+msgid "Error! Keystone couldn't be copied"
+msgstr "Hata! keystone kopyalanamadı"
+
+#: exec_cmd.c:876
+msgid "Web Server listening on:"
+msgstr "Web sunucusu şu adreste bağlantı bekliyor:"
+
+#: exec_cmd.c:876
+msgid "Press OK to stop the Server."
+msgstr "Sunucuyu durdurmak için Tamam'a basın."
+
+#: exec_cmd.c:879
+msgid "Error starting Web Server!"
+msgstr "Web sunucusu başlatılırken hata oluştu!"
+
+#: exec_cmd.c:920
+msgid "Saves copied to:"
+msgstr "Oyun kayıtları şu konuma kopyalandı:"
+
+#: exec_cmd.c:932
+msgid "Exporting all VMC saves..."
+msgstr "VMC'deki tüm oyun kayıtları dışa aktarılıyor..."
+
+#: exec_cmd.c:952
+msgid "Saves exported to:"
+msgstr "Oyun kayıtları şu konuma dışa aktarıldı:"
+
+#: exec_cmd.c:972 exec_cmd.c:1028
+msgid "Save successfully exported to:"
+msgstr "Oyun kaydı şu konuma başarıyla dışa aktarıldı:"
+
+#: exec_cmd.c:974 exec_cmd.c:1030
+msgid "Error exporting save:"
+msgstr "Şu oyun kaydı dışa aktarılırken hata oluştu:"
+
+#: exec_cmd.c:992
+msgid "Memory card successfully exported to:"
+msgstr "Bellek kartı şu konuma başarıyla dışa aktarıldı:"
+
+#: exec_cmd.c:994
+msgid "Error! Failed to export PS1 memory card"
+msgstr "Hata! PS1 bellek kartı dışa aktarılamadı"
+
+#: exec_cmd.c:1037
+msgid "Importing PS2 save..."
+msgstr "PS2 oyun kaydı içe aktarılıyor..."
+
+#: exec_cmd.c:1069
+msgid "Successfully imported to VMC:"
+msgstr "Şu oyun kaydı VMC'ye başarıyla içe aktarıldı:"
+
+#: exec_cmd.c:1071
+msgid "Error importing save:"
+msgstr "Şu oyun kaydı içe aktarılırken hata oluştu:"
+
+#: exec_cmd.c:1079
+#, c-format
+msgid "Do you want to delete %s?"
+msgstr "%s silinsin mi?"
+
+#: exec_cmd.c:1109
+msgid "Save successfully deleted:"
+msgstr "Şu oyun kaydı başarıyla silindi:"
+
+#: exec_cmd.c:1111
+msgid "Error! Couldn't delete save:"
+msgstr "Hata! Şu oyun kaydı silinemedi:"
+
+#: exec_cmd.c:1225
+msgid "Preparing upload..."
+msgstr "Yükleme hazırlanıyor..."
+
+#: exec_cmd.c:1301
+msgid "Updating games index..."
+msgstr "Oyun dizini güncelleniyor..."
+
+#: exec_cmd.c:1316 exec_cmd.c:1320
+msgid "Sync with FTP Server..."
+msgstr "FTP sunucusuyla eşitleniyor..."
+
+#: exec_cmd.c:1335
+#, c-format
+msgid "Do you want to upload %s?"
+msgstr "%s yüklensin mi?"
+
+#: exec_cmd.c:1344
+msgid "Save successfully uploaded:"
+msgstr "Şu oyun kaydı başarıyla yüklendi:"
+
+#: exec_cmd.c:1346
+msgid "Error! Couldn't upload save:"
+msgstr "Hata! Şu oyun kaydı yüklenemedi:"
+
+#: exec_cmd.c:1358
+msgid "Do you want to upload the selected saves to FTP?"
+msgstr "Seçili oyun kayıtları FTP'ye yüklensin mi?"
+
+#: exec_cmd.c:1388
+msgid "Saves uploaded to FTP"
+msgstr "Oyun kayıtları FTP'ye yüklendi"
+
+#: exec_cmd.c:1406
+msgid "Exporting PS2 memory card..."
+msgstr "PS2 bellek kartı dışa aktarılıyor..."
+
+#: exec_cmd.c:1411
+msgid "File successfully saved to:"
+msgstr "Dosya şu konuma başarıyla kaydedildi:"
+
+#: exec_cmd.c:1413
+msgid "Error! Failed to export PS2 memory card"
+msgstr "Hata! PS2 bellek kartı dışa aktarılamadı"
+
+#: exec_cmd.c:1425
+msgid "Error getting PS4 user list!"
+msgstr "PS4 kullanıcı listesi alınırken hata oluştu!"
+
+#: exec_cmd.c:1434
+#, c-format
+msgid "Database rebuild for user %s failed!"
+msgstr "%s kullanıcısının veritabanı yeniden oluşturulamadı!"
+
+#: exec_cmd.c:1439
+msgid "Database rebuilt successfully!"
+msgstr "Veritabanı başarıyla yeniden oluşturuldu!"
+
+#: exec_cmd.c:1439 exec_cmd.c:1983
+msgid "Log out for changes to take effect"
+msgstr "Değişikliklerin geçerli olması için oturumu kapatın"
+
+#: exec_cmd.c:1620
+msgid "Error! Account changes couldn't be applied"
+msgstr "Hata! Hesap değişiklikleri uygulanamadı"
+
+#: exec_cmd.c:1624
+msgid "Error! Cheat codes couldn't be applied"
+msgstr "Hata! Hile kodları uygulanamadı"
+
+#: exec_cmd.c:1626
+#, c-format
+msgid "Save %s successfully modified!"
+msgstr "%s oyun kaydı başarıyla değiştirildi!"
+
+#: exec_cmd.c:1643
+msgid "Resigning all saves..."
+msgstr "Tüm oyun kayıtları yeniden imzalanıyor..."
+
+#: exec_cmd.c:1663
+#, c-format
+msgid "Error: %d Saves couldn't be resigned"
+msgstr "Hata: %d oyun kaydı yeniden imzalanamadı"
+
+#: exec_cmd.c:1665
+msgid "All saves successfully resigned!"
+msgstr "Tüm oyun kayıtları başarıyla yeniden imzalandı!"
+
+#: exec_cmd.c:1686
+msgid "Exporting system database..."
+msgstr "Sistem veritabanı dışa aktarılıyor..."
+
+#: exec_cmd.c:1702
+#, c-format
+msgid "DB Backup %s successfully restored!"
+msgstr "%s veritabanı yedeği başarıyla geri yüklendi!"
+
+#: exec_cmd.c:1704
+#, c-format
+msgid "Error! Backup %s couldn't be restored"
+msgstr "Hata! %s yedeği geri yüklenemedi"
+
+#: exec_cmd.c:1727
+msgid "File successfully exported to:"
+msgstr "Dosya şu konuma başarıyla dışa aktarıldı:"
+
+#: exec_cmd.c:1729
+#, c-format
+msgid "Error! File %s couldn't be exported"
+msgstr "Hata! %s dosyası dışa aktarılamadı"
+
+#: exec_cmd.c:1739
+msgid "Error! Can't find decrypted save-game file:"
+msgstr "Hata! Şifresi çözülmüş şu oyun kaydı dosyası bulunamadı:"
+
+#: exec_cmd.c:1747
+msgid "File successfully imported to:"
+msgstr "Dosya şu konuma başarıyla içe aktarıldı:"
+
+#: exec_cmd.c:1749
+#, c-format
+msgid "Error! File %s couldn't be imported"
+msgstr "Hata! %s dosyası içe aktarılamadı"
+
+#: exec_cmd.c:1757
+msgid "Download URL"
+msgstr "İndirme adresi"
+
+#: exec_cmd.c:1764
+msgid "File successfully downloaded to:"
+msgstr "Dosya şu konuma başarıyla indirildi:"
+
+#: exec_cmd.c:1766
+msgid "Error! File couldn't be downloaded"
+msgstr "Hata! Dosya indirilemedi"
+
+#: exec_cmd.c:1776
+msgid "Enable Browser history?"
+msgstr "Tarayıcı geçmişi etkinleştirilsin mi?"
+
+#: exec_cmd.c:1777
+msgid "Browser history enabled"
+msgstr "Tarayıcı geçmişi etkinleştirildi"
+
+#: exec_cmd.c:1782
+msgid "Disable Browser history?"
+msgstr "Tarayıcı geçmişi devre dışı bırakılsın mı?"
+
+#: exec_cmd.c:1787
+msgid "Browser history disabled"
+msgstr "Tarayıcı geçmişi devre dışı bırakıldı"
+
+#: exec_cmd.c:1983
+msgid "DLC database fixed successfully!"
+msgstr "DLC veritabanı başarıyla onarıldı!"
+
+#: exec_cmd.c:1985
+msgid "DLC Database rebuild failed!"
+msgstr "DLC veritabanı yeniden oluşturulamadı!"
+
+#: exec_cmd.c:2027
+msgid "Save successfully imported:"
+msgstr "Şu oyun kaydı başarıyla içe aktarıldı:"
+
+#: exec_cmd.c:2029
+msgid "Error! Couldn't import save:"
+msgstr "Hata! Şu oyun kaydı içe aktarılamadı:"
+
+#: http.c:122
+msgid "Downloading..."
+msgstr "İndiriliyor..."
+
+#: http.c:256
+msgid "Uploading..."
+msgstr "Yükleniyor..."
+
+#: main.c:180 main.c:184 main.c:189 main.c:199
+msgid "Select"
+msgstr "Seç"
+
+#: main.c:180 main.c:184 main.c:189 main.c:195 main.c:199
+msgid "Back"
+msgstr "Geri"
+
+#: main.c:180 menu_cheats.c:253
+msgid "Details"
+msgstr "Ayrıntılar"
+
+#: main.c:180 main.c:184
+msgid "Refresh"
+msgstr "Yenile"
+
+#: main.c:199
+msgid "View Code"
+msgstr "Kodu görüntüle"
+
+#: main.c:203
+msgid "Value Up"
+msgstr "Değeri artır"
+
+#: main.c:203
+msgid "Value Down"
+msgstr "Değeri azalt"
+
+#: main.c:203
+msgid "Search"
+msgstr "Ara"
+
+#: main.c:203
+msgid "Exit"
+msgstr "Çık"
+
+#: main.c:484
+msgid "HDD Saves"
+msgstr "HDD kayıtları"
+
+#: main.c:485
+msgid "USB Saves"
+msgstr "USB kayıtları"
+
+#: main.c:486 saves.c:688
+msgid "Trophies"
+msgstr "Kupalar"
+
+#: main.c:487
+msgid "User Tools"
+msgstr "Kullanıcı araçları"
+
+#: main.c:488
+msgid "Online Database"
+msgstr "Çevrimiçi veritabanı"
+
+#: main.c:489
+msgid "PS1 Virtual Memory Card"
+msgstr "PS1 sanal bellek kartı"
+
+#: main.c:490
+msgid "PS2 Virtual Memory Card"
+msgstr "PS2 sanal bellek kartı"
+
+#: main.c:666
+msgid "Debug Logging Enabled"
+msgstr "Hata ayıklama günlüğü etkinleştirildi"
+
+#: main.c:675
+msgid "Successfully installed local application data"
+msgstr "Yerel uygulama verileri başarıyla kuruldu"
+
+#: menu_about.c:103
+msgid "Console details:"
+msgstr "Konsol ayrıntıları:"
+
+#: menu_about.c:142 menu_about.c:166
+msgid "About"
+msgstr "Hakkında"
+
+#: menu_cheats.c:111 menu_cheats.c:141 menu_cheats.c:161
+msgid "Options"
+msgstr "Seçenekler"
+
+#: menu_cheats.c:207
+msgid "Target File:"
+msgstr "Hedef dosya:"
+
+#: menu_cheats.c:512
+msgid "Saves"
+msgstr "Kayıtlar"
+
+#: menu_cheats.c:516
+msgid "Games"
+msgstr "Oyunlar"
+
+#: menu_cheats.c:520
+msgid "Trophy Sets"
+msgstr "Kupa setleri"
+
+#: menu_cheats.c:524
+msgid "Tools"
+msgstr "Araçlar"
+
+#: menu_cheats.c:528
+msgid "PS1 Saves"
+msgstr "PS1 kayıtları"
+
+#: menu_cheats.c:532
+msgid "PS2 Saves"
+msgstr "PS2 kayıtları"
+
+#: menu_hex.c:52 menu_hex.c:72
+msgid "Hex Editor"
+msgstr "Onaltılık düzenleyici"
+
+#: menu_main.c:67
+msgid "Loading save games..."
+msgstr "Oyun kayıtları yükleniyor..."
+
+#: menu_main.c:90
+msgid "No save-games found"
+msgstr "Oyun kaydı bulunamadı"
+
+#: menu_main.c:165
+msgid "Saving PS2 Memory Card..."
+msgstr "PS2 bellek kartı kaydediliyor..."
+
+#: menu_main.c:368 menu_main.c:773
+msgid "Patch view"
+msgstr "Yama görünümü"
+
+#: menu_main.c:496
+msgid "No data found in folder:"
+msgstr "Şu klasörde veri bulunamadı:"
+
+#: menu_main.c:548
+msgid "Exit to XMB?"
+msgstr "PS4 ana ekranına dönülsün mü?"
+
+#: menu_main.c:688
+#, c-format
+msgid "Save changes to %s?"
+msgstr "%s dosyasındaki değişiklikler kaydedilsin mi?"
+
+#: menu_main.c:721
+msgid "Search bytes (hex)"
+msgstr "Bayt ara (onaltılık)"
+
+#: menu_main.c:737
+msgid "Value not found: 0x"
+msgstr "Değer bulunamadı: 0x"
+
+#: menu_main.c:810
+msgid "Failed to load:"
+msgstr "Şu öğe yüklenemedi:"
+
+#: menu_options.c:66 menu_options.c:86
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: saves.c:67
+msgid "Warning! Save couldn't be unmounted!"
+msgstr "Uyarı! Oyun kaydının bağlantısı kaldırılamadı!"
+
+#: saves.c:373
+msgid "Apply Changes & Resign"
+msgstr "Değişiklikleri uygula ve yeniden imzala"
+
+#: saves.c:376 saves.c:519 saves.c:813 saves.c:968
+msgid "View Save Details"
+msgstr "Kayıt ayrıntılarını görüntüle"
+
+#: saves.c:379 saves.c:816 saves.c:971
+msgid "Delete Save Game"
+msgstr "Oyun kaydını sil"
+
+#: saves.c:383 saves.c:656
+msgid "File Backup"
+msgstr "Dosya yedeği"
+
+#: saves.c:388
+msgid "Copy save game to USB"
+msgstr "Oyun kaydını USB'ye kopyala"
+
+#: saves.c:389
+msgid "Copy Save to USB"
+msgstr "Kaydı USB'ye kopyala"
+
+#: saves.c:394 saves.c:825 saves.c:980
+msgid "Upload save backup to FTP"
+msgstr "Kayıt yedeğini FTP'ye yükle"
+
+#: saves.c:400
+msgid "Copy save game to HDD"
+msgstr "Oyun kaydını HDD'ye kopyala"
+
+#: saves.c:404
+msgid "Export save game to Zip"
+msgstr "Kaydı Zip biçiminde dışa aktar"
+
+#: saves.c:405
+msgid "Export Zip to USB"
+msgstr "Zip dosyasını USB'ye dışa aktar"
+
+#: saves.c:407
+msgid "Export Zip to HDD"
+msgstr "Zip dosyasını HDD'ye dışa aktar"
+
+#: saves.c:412
+msgid "Export decrypted save files"
+msgstr "Şifresi çözülmüş kayıt dosyalarını dışa aktar"
+
+#: saves.c:417
+msgid "Import decrypted save files"
+msgstr "Şifresi çözülmüş kayıt dosyalarını içe aktar"
+
+#: saves.c:422
+msgid "Hex Edit save game files"
+msgstr "Kayıt dosyalarını onaltılık düzenleyicide düzenle"
+
+#: saves.c:470
+msgid "Keystone Backup"
+msgstr "keystone yedeği"
+
+#: saves.c:473
+msgid "Export Keystone"
+msgstr "keystone dosyasını dışa aktar"
+
+#: saves.c:476
+msgid "Import Keystone"
+msgstr "keystone dosyasını içe aktar"
+
+#: saves.c:479
+msgid "Show Keystone Fingerprint"
+msgstr "keystone parmak izini göster"
+
+#: saves.c:524
+msgid "Encrypted save requires firmware"
+msgstr "Şifreli kayıt için gereken sistem yazılımı sürümü"
+
+#: saves.c:566
+msgid "Error Mounting Save!"
+msgstr "Oyun kaydı bağlanırken hata oluştu!"
+
+#: saves.c:582
+msgid "Cheats"
+msgstr "Hileler"
+
+#: saves.c:585
+msgid "View Raw Patch File"
+msgstr "Ham yama dosyasını görüntüle"
+
+#: saves.c:639
+msgid "Error Mounting Trophy Set!"
+msgstr "Kupa seti bağlanırken hata oluştu!"
+
+#: saves.c:646
+msgid "Apply Changes to Trophy Set"
+msgstr "Değişiklikleri kupa setine uygula"
+
+#: saves.c:649
+msgid "View Trophy Set Details"
+msgstr "Kupa setinin ayrıntılarını görüntüle"
+
+#: saves.c:652
+msgid "Delete Trophy Set"
+msgstr "Kupa setini sil"
+
+#: saves.c:659
+msgid "Backup Trophy files to USB"
+msgstr "Kupa dosyalarını USB'ye yedekle"
+
+#: saves.c:661
+msgid "Copy Trophy to USB"
+msgstr "Kupayı USB'ye kopyala"
+
+#: saves.c:664
+msgid "Export Trophy files to Zip"
+msgstr "Kupa dosyalarını Zip biçiminde dışa aktar"
+
+#: saves.c:666 saves.c:2178
+msgid "Save .Zip to USB"
+msgstr ".Zip dosyasını USB'ye kaydet"
+
+#: saves.c:668
+msgid "Save .Zip to HDD"
+msgstr ".Zip dosyasını HDD'ye kaydet"
+
+#: saves.c:673
+msgid "Export decrypted trophy files"
+msgstr "Şifresi çözülmüş kupa dosyalarını dışa aktar"
+
+#: saves.c:678
+msgid "Import decrypted trophy files"
+msgstr "Şifresi çözülmüş kupa dosyalarını içe aktar"
+
+#: saves.c:820 saves.c:975
+msgid "Save Game Backup"
+msgstr "Oyun kaydı yedeği"
+
+#: saves.c:829
+msgid "Export save game to .MCS format"
+msgstr "Kaydı .MCS biçiminde dışa aktar"
+
+#: saves.c:830
+msgid "Copy .MCS Save to USB"
+msgstr ".MCS kaydını USB'ye kopyala"
+
+#: saves.c:832
+msgid "Copy .MCS Save to HDD"
+msgstr ".MCS kaydını HDD'ye kopyala"
+
+#: saves.c:838 saves.c:993
+msgid "Export save game to .PSV format"
+msgstr "Kaydı .PSV biçiminde dışa aktar"
+
+#: saves.c:839
+msgid "Copy .PSV Save to USB"
+msgstr ".PSV kaydını USB'ye kopyala"
+
+#: saves.c:841
+msgid "Copy .PSV Save to HDD"
+msgstr ".PSV kaydını HDD'ye kopyala"
+
+#: saves.c:847
+msgid "Export save game to .PSX format"
+msgstr "Kaydı .PSX biçiminde dışa aktar"
+
+#: saves.c:848
+msgid "Copy .PSX Save to USB"
+msgstr ".PSX kaydını USB'ye kopyala"
+
+#: saves.c:850
+msgid "Copy .PSX Save to HDD"
+msgstr ".PSX kaydını HDD'ye kopyala"
+
+#: saves.c:984
+msgid "Export save game to .PSU format"
+msgstr "Kaydı .PSU biçiminde dışa aktar"
+
+#: saves.c:985
+msgid "Export .PSU save to USB"
+msgstr ".PSU kaydını USB'ye dışa aktar"
+
+#: saves.c:987
+msgid "Export .PSU save to HDD"
+msgstr ".PSU kaydını HDD'ye dışa aktar"
+
+#: saves.c:994
+msgid "Export .PSV save to USB"
+msgstr ".PSV kaydını USB'ye dışa aktar"
+
+#: saves.c:996
+msgid "Export .PSV save to HDD"
+msgstr ".PSV kaydını HDD'ye dışa aktar"
+
+#: saves.c:1055
+msgid "Download to USB"
+msgstr "USB'ye indir"
+
+#: saves.c:1057
+msgid "Download to HDD"
+msgstr "HDD'ye indir"
+
+#: saves.c:1085
+msgid "Extract Archives (RAR, Zip, 7z)"
+msgstr "Arşivleri çıkar (RAR, Zip, 7z)"
+
+#: saves.c:1090
+msgid "Activate PS4 Accounts"
+msgstr "PS4 hesaplarını etkinleştir"
+
+#: saves.c:1095
+msgid "App.db Database Management"
+msgstr "App.db veritabanı yönetimi"
+
+#: saves.c:1101
+msgid "Network Tools (Downloader, Web Server)"
+msgstr "Ağ araçları (indirici, web sunucusu)"
+
+#: saves.c:1106
+msgid "Show Parental Security Passcode"
+msgstr "Ebeveyn denetimi parolasını göster"
+
+#: saves.c:1145
+msgid "URL link Downloader (http, https, ftp, ftps)"
+msgstr "URL indiricisi (http, https, ftp, ftps)"
+
+#: saves.c:1147
+msgid "Local Web Server (full system access)"
+msgstr "Yerel web sunucusu (tam sistem erişimi)"
+
+#: saves.c:1149
+msgid "Toggle Web Browser history"
+msgstr "Web tarayıcısı geçmişini aç/kapat"
+
+#: saves.c:1156
+msgid "Rebuild App.db Database (Restore missing XMB items)"
+msgstr "App.db'yi yeniden oluştur (eksik ana ekran öğelerini geri getir)"
+
+#: saves.c:1160
+msgid "Rebuild DLC Database (addcont.db)"
+msgstr "DLC veritabanını yeniden oluştur (addcont.db)"
+
+#: saves.c:1164
+msgid "Backup System Database Folder"
+msgstr "Sistem veritabanı klasörünü yedekle"
+
+#: saves.c:1167
+msgid "Restore System Database Backup"
+msgstr "Sistem veritabanı yedeğini geri yükle"
+
+#: saves.c:1188
+msgid "Activate Offline Account"
+msgstr "Çevrimdışı hesabı etkinleştir"
+
+#: saves.c:1218
+msgid "Extract"
+msgstr "Arşivden çıkar"
+
+#: saves.c:1732 saves.c:1787
+msgid "Bulk Save Management"
+msgstr "Toplu kayıt yönetimi"
+
+#: saves.c:1740
+msgid "Resign selected Saves"
+msgstr "Seçili kayıtları yeniden imzala"
+
+#: saves.c:1743
+msgid "Resign all decrypted Saves"
+msgstr "Şifresi çözülmüş tüm kayıtları yeniden imzala"
+
+#: saves.c:1746
+msgid "Copy selected Saves to HDD"
+msgstr "Seçili kayıtları HDD'ye kopyala"
+
+#: saves.c:1749
+msgid "Copy all Saves to HDD"
+msgstr "Tüm kayıtları HDD'ye kopyala"
+
+#: saves.c:1752 saves.c:1812
+msgid "Start local Web Server"
+msgstr "Yerel web sunucusunu başlat"
+
+#: saves.c:1755
+msgid "Dump all decrypted Save Fingerprints"
+msgstr "Şifresi çözülmüş tüm kayıtların parmak izlerini dışa aktar"
+
+#: saves.c:1795 saves.c:1939 saves.c:2044
+msgid "Copy selected Saves to USB"
+msgstr "Seçili kayıtları USB'ye kopyala"
+
+#: saves.c:1796 saves.c:1800
+msgid "Copy Saves to USB"
+msgstr "Kayıtları USB'ye kopyala"
+
+#: saves.c:1799 saves.c:1942 saves.c:2047
+msgid "Copy all Saves to USB"
+msgstr "Tüm kayıtları USB'ye kopyala"
+
+#: saves.c:1805
+msgid "Upload selected Saves to FTP"
+msgstr "Seçili kayıtları FTP'ye yükle"
+
+#: saves.c:1808
+msgid "Upload all Saves to FTP"
+msgstr "Tüm kayıtları FTP'ye yükle"
+
+#: saves.c:1815
+msgid "Dump all Save Fingerprints"
+msgstr "Tüm kayıtların parmak izlerini dışa aktar"
+
+#: saves.c:1929 saves.c:2034
+msgid "Memory Card Management"
+msgstr "Bellek kartı yönetimi"
+
+#: saves.c:1938 saves.c:2043
+msgid "Export selected Saves to USB"
+msgstr "Seçili kayıtları USB'ye dışa aktar"
+
+#: saves.c:1941 saves.c:2046
+msgid "Export all Saves to USB"
+msgstr "Tüm kayıtları USB'ye dışa aktar"
+
+#: saves.c:1946 saves.c:2052
+msgid "Virtual Memory Card"
+msgstr "Sanal bellek kartı"
+
+#: saves.c:1949
+msgid "Export Memory Card to .VM1 format"
+msgstr "Bellek kartını .VM1 biçiminde dışa aktar"
+
+#: saves.c:1951
+msgid "Save .VM1 Memory Card to USB"
+msgstr ".VM1 bellek kartını USB'ye kaydet"
+
+#: saves.c:1953
+msgid "Save .VM1 Memory Card to HDD"
+msgstr ".VM1 bellek kartını HDD'ye kaydet"
+
+#: saves.c:1958
+msgid "Export Memory Card to .VMP format"
+msgstr "Bellek kartını .VMP biçiminde dışa aktar"
+
+#: saves.c:1960
+msgid "Save .VMP Memory Card to USB"
+msgstr ".VMP bellek kartını USB'ye kaydet"
+
+#: saves.c:1962
+msgid "Save .VMP Memory Card to HDD"
+msgstr ".VMP bellek kartını HDD'ye kaydet"
+
+#: saves.c:1968 saves.c:1981 saves.c:2073 saves.c:2085
+msgid "Import Saves to Virtual MemCard"
+msgstr "Kayıtları sanal bellek kartına içe aktar"
+
+#: saves.c:2055
+msgid "Export Memory Card to .VM2 format"
+msgstr "Bellek kartını .VM2 biçiminde dışa aktar"
+
+#: saves.c:2057
+msgid "Save .VM2 Memory Card to USB"
+msgstr ".VM2 bellek kartını USB'ye kaydet"
+
+#: saves.c:2059
+msgid "Save .VM2 Memory Card to HDD"
+msgstr ".VM2 bellek kartını HDD'ye kaydet"
+
+#: saves.c:2064
+msgid "Export Memory Card to .VMC format (No ECC)"
+msgstr "Bellek kartını .VMC biçiminde dışa aktar (ECC olmadan)"
+
+#: saves.c:2066
+msgid "Save .VMC Memory Card to USB"
+msgstr ".VMC bellek kartını USB'ye kaydet"
+
+#: saves.c:2068
+msgid "Save .VMC Memory Card to HDD"
+msgstr ".VMC bellek kartını HDD'ye kaydet"
+
+#: saves.c:2161
+msgid "Export Trophies"
+msgstr "Kupaları dışa aktar"
+
+#: saves.c:2169
+msgid "Backup selected Trophies to USB"
+msgstr "Seçili kupaları USB'ye yedekle"
+
+#: saves.c:2170 saves.c:2174
+msgid "Save Trophies to USB"
+msgstr "Kupaları USB'ye kaydet"
+
+#: saves.c:2173
+msgid "Backup all Trophies to USB"
+msgstr "Tüm kupaları USB'ye yedekle"
+
+#: saves.c:2177
+msgid "Export all encrypted Trophies to .Zip"
+msgstr "Şifreli tüm kupaları .Zip biçiminde dışa aktar"
+
+#: settings.c:19
+msgid "Online DB"
+msgstr "Çevrimiçi veritabanı"
+
+#: settings.c:19
+msgid "FTP Server"
+msgstr "FTP sunucusu"
+
+#: settings.c:20
+msgid "Disabled"
+msgstr "Devre dışı"
+
+#: settings.c:20
+msgid "by Name"
+msgstr "Ada göre"
+
+#: settings.c:20
+msgid "by Title ID"
+msgstr "Oyun kimliğine göre"
+
+#: settings.c:20
+msgid "by Type"
+msgstr "Türe göre"
+
+#: settings.c:21
+msgid "Fake USB"
+msgstr "Sanal USB"
+
+#: settings.c:21
+msgid "Auto-detect"
+msgstr "Otomatik algıla"
+
+#: settings.c:34
+msgid "Background Music"
+msgstr "Arka plan müziği"
+
+#: settings.c:40
+msgid "Menu Animations"
+msgstr "Menü animasyonları"
+
+#: settings.c:46
+msgid "Sort Saves"
+msgstr "Kayıtları sırala"
+
+#: settings.c:52
+msgid "USB Saves Source"
+msgstr "USB kayıt kaynağı"
+
+#: settings.c:58
+msgid "Version Update Check"
+msgstr "Sürüm güncellemesi denetimi"
+
+#: settings.c:64
+msgid "Set User FTP Server URL"
+msgstr "Kullanıcı FTP sunucusu adresini ayarla"
+
+#: settings.c:71
+msgid "Online Saves Server"
+msgstr "Çevrimiçi kayıt sunucusu"
+
+#: settings.c:77
+msgid "Update Application Data"
+msgstr "Uygulama verilerini güncelle"
+
+#: settings.c:83
+msgid "Change Online Database URL"
+msgstr "Çevrimiçi veritabanı adresini değiştir"
+
+#: settings.c:89
+msgid "Clear Local Cache"
+msgstr "Yerel önbelleği temizle"
+
+#: settings.c:96
+msgid "Enable Debug Log"
+msgstr "Hata ayıklama günlüğünü etkinleştir"
+
+#: settings.c:134
+msgid "Enter the Online Database URL"
+msgstr "Çevrimiçi veritabanı adresini girin"
+
+#: settings.c:140
+msgid "Online database URL changed to:"
+msgstr "Çevrimiçi veritabanı adresi şu şekilde değiştirildi:"
+
+#: settings.c:150
+msgid "Enter the FTP server URL"
+msgstr "FTP sunucusu adresini girin"
+
+#: settings.c:160
+msgid "Testing connection..."
+msgstr "Bağlantı sınanıyor..."
+
+#: settings.c:184
+msgid "FTP server URL changed to:"
+msgstr "FTP sunucusu adresi şu şekilde değiştirildi:"
+
+#: settings.c:187
+msgid "Error! Couldn't connect to FTP server"
+msgstr "Hata! FTP sunucusuna bağlanılamadı"
+
+#: settings.c:187
+msgid "Check debug logs for more information"
+msgstr "Daha fazla bilgi için hata ayıklama günlüklerini inceleyin"
+
+#: settings.c:195
+msgid "Local cache folder cleaned:"
+msgstr "Şu yerel önbellek klasörü temizlendi:"
+
+#: settings.c:203
+msgid "Error! Can't download data update file!"
+msgstr "Hata! Veri güncelleme dosyası indirilemedi!"
+
+#: settings.c:206
+#, c-format
+msgid "Successfully updated %d save patch files!"
+msgstr "%d kayıt yaması dosyası başarıyla güncellendi!"
+
+#: settings.c:208
+msgid "Error! Can't extract data update file!"
+msgstr "Hata! Veri güncelleme dosyası arşivden çıkarılamadı!"
+
+#: settings.c:275
+msgid "New version available! Download update?"
+msgstr "Yeni sürüm mevcut! Güncelleme indirilsin mi?"
+
+#: settings.c:279
+#, c-format
+msgid "Update downloaded to %s"
+msgstr "Güncelleme %s konumuna indirildi"
+
+#: settings.c:281
+msgid "Download error!"
+msgstr "İndirme hatası!"
+
+#: settings.c:296
+msgid "Debug Logging Disabled"
+msgstr "Hata ayıklama günlüğü devre dışı bırakıldı"
+
+#: settings.c:301
+msgid "Debug Logging Enabled!"
+msgstr "Hata ayıklama günlüğü etkinleştirildi!"
+
+#: settings.c:354
+msgid "User Settings"
+msgstr "Kullanıcı ayarları"
+
+#: zip_util.c:168 zip_util.c:249 zip_util.c:289
+msgid "Extracting files..."
+msgstr "Dosyalar arşivden çıkarılıyor..."
+
+#: main.c
+msgid "DC Virtual Memory Card"
+msgstr "DC sanal bellek kartı"
+
+#: menu_cheats.c
+msgid "Dreamcast Saves"
+msgstr "Dreamcast kayıtları"
+
+#: saves.c
+msgid "Export save game to .DCI format"
+msgstr "Kaydı .DCI biçiminde dışa aktar"
+
+#: saves.c
+msgid "Copy .DCI Save to USB"
+msgstr ".DCI kaydını USB'ye kopyala"
+
+#: saves.c
+msgid "Copy .DCI Save to HDD"
+msgstr ".DCI kaydını HDD'ye kopyala"
+
+#: saves.c
+msgid "Export save game to .VMI/.VMS format"
+msgstr "Kaydı .VMI/.VMS biçiminde dışa aktar"
+
+#: saves.c
+msgid "Copy .VMI/.VMS Save to USB"
+msgstr ".VMI/.VMS kaydını USB'ye kopyala"
+
+#: saves.c
+msgid "Copy .VMI/.VMS Save to HDD"
+msgstr ".VMI/.VMS kaydını HDD'ye kopyala"
+
+#: saves.c
+msgid "Export Memory Card to raw .BIN"
+msgstr "Bellek kartını ham .BIN biçiminde dışa aktar"
+
+#: saves.c
+msgid "Export Memory Card to Nexus .DCM"
+msgstr "Bellek kartını Nexus .DCM biçiminde dışa aktar"
+
+#: exec_cmd.c
+msgid "Error exporting memory card:"
+msgstr "Şu bellek kartı dışa aktarılırken hata oluştu:"
+
+#: main.c
+msgid "Open"
+msgstr "Aç"
+
+#: main.c
+msgid "Filter"
+msgstr "Filtrele"
+
+#: saves.c
+msgid "Apply Changes"
+msgstr "Değişiklikleri uygula"
+
+#: menu_main.c
+msgid "Error! Couldn't save changes to:"
+msgstr "Hata! Değişiklikler şu konuma kaydedilemedi:"
+
+#: menu_about.c
+msgid "Developer"
+msgstr "Geliştirici"
+
+#: menu_about.c
+msgid "credits"
+msgstr "Katkıda bulunanlar"
+
+#: menu_about.c
+msgid "GUI design"
+msgstr "Arayüz tasarımı"
+
+#: menu_about.c
+msgid "Artemis code"
+msgstr "Artemis kodu"
+
+#: menu_about.c
+msgid "User ID"
+msgstr "Kullanıcı kimliği"
+
+#: menu_about.c
+msgid "Account ID"
+msgstr "Hesap kimliği"
+
+#: menu_about.c
+msgid "Console PSID"
+msgstr "Konsol PSID'si"
+
+#: menu_about.c
+msgid "PlayStation 4 version"
+msgstr "PlayStation 4 sürümü"
+
+#: menu_about.c
+msgid "in memory of Leon & Luna"
+msgstr "Leon ve Luna'nın anısına"
+
+#: menu_about.c
+msgid "... in memory of Leon & Luna - may your days be filled with eternal joy ..."
+msgstr "... Leon ve Luna'nın anısına - günleriniz sonsuz mutlulukla dolsun ..."
+
+#: menu_cheats.c
+msgid "select"
+msgstr "seçili"
+
+#: menu_main.c
+#, c-format
+msgid "Error getting details (%s)"
+msgstr "Ayrıntılar alınamadı (%s)"
+
+#: saves.c
+msgid "PS1 Save"
+msgstr "PS1 oyun kaydı"
+
+#: saves.c
+msgid "PS2 Save"
+msgstr "PS2 oyun kaydı"
+
+#: saves.c
+msgid "Dreamcast VMU Save"
+msgstr "Dreamcast VMU oyun kaydı"
+
+#: saves.c
+msgid "Game:"
+msgstr "Oyun:"
+
+#: saves.c
+msgid "Title ID:"
+msgstr "Oyun kimliği:"
+
+#: saves.c
+msgid "File:"
+msgstr "Dosya:"
+
+#: saves.c
+msgid "Folder:"
+msgstr "Klasör:"
+
+#: saves.c
+msgid "Icon:"
+msgstr "Simge:"
+
+#: saves.c
+msgid "VMU Title:"
+msgstr "VMU başlığı:"
+
+#: saves.c
+msgid "Type:"
+msgstr "Tür:"
+
+#: saves.c
+msgid "Game"
+msgstr "Oyun"
+
+#: saves.c
+msgid "Data"
+msgstr "Veri"
+
+#: saves.c
+msgid " (Copy Protected)"
+msgstr " (Kopyalamaya karşı korumalı)"
+
+#: saves.c
+msgid "Size:"
+msgstr "Boyut:"
+
+#: saves.c
+msgid "blocks"
+msgstr "blok"
+
+#: saves.c
+msgid "Date:"
+msgstr "Tarih:"
+
+#: saves.c
+msgid "Title:"
+msgstr "Başlık:"
+
+#: saves.c
+msgid "Trophy-Set Details"
+msgstr "Kupa setinin ayrıntıları"
+
+#: saves.c
+msgid "Description:"
+msgstr "Açıklama:"
+
+#: saves.c
+msgid "NP Comm ID:"
+msgstr "NP iletişim kimliği:"
+
+#: saves.c
+msgid "Progress:"
+msgstr "İlerleme:"
+
+#: saves.c
+msgid "Platinum:"
+msgstr "Platin:"
+
+#: saves.c
+msgid "Gold:"
+msgstr "Altın:"
+
+#: saves.c
+msgid "Silver:"
+msgstr "Gümüş:"
+
+#: saves.c
+msgid "Bronze:"
+msgstr "Bronz:"
+
+#: saves.c
+msgid "Dir Name:"
+msgstr "Dizin adı:"
+
+#: saves.c
+msgid "Blocks:"
+msgstr "Blok sayısı:"
+
+#: saves.c
+msgid "Account ID:"
+msgstr "Hesap kimliği:"
+
+#: saves.c
+msgid "Subtitle:"
+msgstr "Alt başlık:"
+
+#: saves.c
+msgid "Detail:"
+msgstr "Ayrıntı:"
+
+#: saves.c
+msgid "Free"
+msgstr "boş"
+
+#: saves.c
+msgid "User ID:"
+msgstr "Kullanıcı kimliği:"

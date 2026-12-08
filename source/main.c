@@ -283,6 +283,10 @@ static int LoadTextures_Menu(void)
 		TTFLoadFont(1, "/system_ex/app/NPXS20113/bdjstack/lib/fonts/SCE-PS3-RD-R-LATIN.TTF", NULL, 0) != SUCCESS)
 		return 0;
 
+	if (strcmp(get_user_language(), "tr") == 0 &&
+		TTFLoadFont(3, APOLLO_APP_PATH "fonts/NotoSans-Regular.ttf", NULL, 0) != SUCCESS)
+		return 0;
+
 	free_mem = (u32*) init_ttf_table((u8*) free_mem);
 	set_ttf_window(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, WIN_SKIP_LF);
 	

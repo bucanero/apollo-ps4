@@ -2819,29 +2819,22 @@ int get_save_details(const save_entry_t* save, char **details)
 
 	if(save->type == FILE_TYPE_PS1)
 	{
-		asprintf(details, "%s\n\n----- PS1 Save -----\n"
-			"Game: %s\n"
-			"Title ID: %s\n"
-			"File: %s\n",
-			save->path,
-			save->name,
-			save->title_id,
-			save->dir_name);
+		asprintf(details, "%s\n\n----- %s -----\n%s %s\n%s %s\n%s %s\n",
+			save->path, _("PS1 Save"),
+			_("Game:"), save->name,
+			_("Title ID:"), save->title_id,
+			_("File:"), save->dir_name);
 		return 1;
 	}
 
 	if(save->type == FILE_TYPE_PS2)
 	{
-		asprintf(details, "%s\n\n----- PS2 Save -----\n"
-			"Game: %s\n"
-			"Title ID: %s\n"
-			"Folder: %s\n"
-			"Icon: %s\n",
-			save->path,
-			save->name,
-			save->title_id,
-			save->dir_name,
-			strrchr(save->path, '\n')+1);
+		asprintf(details, "%s\n\n----- %s -----\n%s %s\n%s %s\n%s %s\n%s %s\n",
+			save->path, _("PS2 Save"),
+			_("Game:"), save->name,
+			_("Title ID:"), save->title_id,
+			_("Folder:"), save->dir_name,
+			_("Icon:"), strrchr(save->path, '\n')+1);
 		return 1;
 	}
 
@@ -2854,21 +2847,16 @@ int get_save_details(const save_entry_t* save, char **details)
 
 		char* desc_vms = sjis2utf8(info.desc_vms);
 		char* desc_dc = sjis2utf8(info.desc_dc);
-		asprintf(details, "%s\n\n----- Dreamcast VMU Save -----\n"
-			"Game: %s\n"
-			"VMU Title: %s\n"
-			"File: %s\n"
-			"Type: %s%s\n"
-			"Size: %d blocks\n"
-			"Date: %02x%02x-%02x-%02x %02x:%02x:%02x\n",
-			save->path,
-			desc_dc,
-			desc_vms,
-			info.ent.filename,
-			(info.ent.filetype == VMU_FILE_GAME) ? "Game" : "Data",
-			(info.ent.copyprotect == VMU_COPY_PROTECTED) ? " (Copy Protected)" : "",
-			info.ent.filesize,
-			info.ent.timestamp.cent, info.ent.timestamp.year, info.ent.timestamp.month, info.ent.timestamp.day,
+		asprintf(details, "%s\n\n----- %s -----\n%s %s\n%s %s\n%s %s\n"
+			"%s %s%s\n%s %d %s\n%s %02x%02x-%02x-%02x %02x:%02x:%02x\n",
+			save->path, _("Dreamcast VMU Save"),
+			_("Game:"), desc_dc,
+			_("VMU Title:"), desc_vms,
+			_("File:"), info.ent.filename,
+			_("Type:"), (info.ent.filetype == VMU_FILE_GAME) ? _("Game") : _("Data"),
+			(info.ent.copyprotect == VMU_COPY_PROTECTED) ? _(" (Copy Protected)") : "",
+			_("Size:"), info.ent.filesize, _("blocks"),
+			_("Date:"), info.ent.timestamp.cent, info.ent.timestamp.year, info.ent.timestamp.month, info.ent.timestamp.day,
 			info.ent.timestamp.hour, info.ent.timestamp.min, info.ent.timestamp.sec);
 		free(desc_vms);
 		free(desc_dc);
@@ -2878,29 +2866,25 @@ int get_save_details(const save_entry_t* save, char **details)
 	if(save->type == FILE_TYPE_VMC)
 	{
 		char *tmp = strrchr(save->path, '/');
-		asprintf(details, "%s\n\n----- Virtual Memory Card -----\n"
-			"File: %s\n"
-			"Folder: %s\n",
-			save->path,
-			(tmp ? tmp+1 : save->path),
-			save->dir_name);
+		asprintf(details, "%s\n\n----- %s -----\n%s %s\n%s %s\n",
+			save->path, _("Virtual Memory Card"),
+			_("File:"), (tmp ? tmp+1 : save->path),
+			_("Folder:"), save->dir_name);
 		return 1;
 	}
 
 	if (save->flags & SAVE_FLAG_ONLINE)
 	{
-		asprintf(details, "%s\n----- Online Database -----\n"
-			"Game: %s\n"
-			"Title ID: %s\n",
-			save->path,
-			save->name,
-			save->title_id);
+		asprintf(details, "%s\n----- %s -----\n%s %s\n%s %s\n",
+			save->path, _("Online Database"),
+			_("Game:"), save->name,
+			_("Title ID:"), save->title_id);
 		return 1;
 	}
 
 	if (!(save->flags & SAVE_FLAG_PS4))
 	{
-		asprintf(details, "%s\n\nTitle: %s\n", save->path, save->name);
+		asprintf(details, "%s\n\n%s %s\n", save->path, _("Title:"), save->name);
 		return 1;
 	}
 
@@ -2921,21 +2905,15 @@ int get_save_details(const save_entry_t* save, char **details)
 			return 0;
 		}
 
-		asprintf(details, "Trophy-Set Details\n\n"
-			"Title: %s\n"
-			"Description: %s\n"
-			"NP Comm ID: %s\n"
-			"Progress: %d/%d - %d%%\n"
-			"%c Platinum: %d/%d\n"
-			"%c Gold: %d/%d\n"
-			"%c Silver: %d/%d\n"
-			"%c Bronze: %d/%d\n",
-			save->name, sqlite3_column_text(res, 1), save->title_id,
-			sqlite3_column_int(res, 3), sqlite3_column_int(res, 2), sqlite3_column_int(res, 4),
-			CHAR_TRP_PLATINUM, sqlite3_column_int(res, 6), sqlite3_column_int(res, 5),
-			CHAR_TRP_GOLD, sqlite3_column_int(res, 8), sqlite3_column_int(res, 7),
-			CHAR_TRP_SILVER, sqlite3_column_int(res, 10), sqlite3_column_int(res, 9),
-			CHAR_TRP_BRONZE, sqlite3_column_int(res, 12), sqlite3_column_int(res, 11));
+		asprintf(details, "%s\n\n%s %s\n%s %s\n%s %s\n%s %d/%d - %d%%\n"
+			"%c %s %d/%d\n%c %s %d/%d\n%c %s %d/%d\n%c %s %d/%d\n",
+			_("Trophy-Set Details"),
+			_("Title:"), save->name, _("Description:"), sqlite3_column_text(res, 1), _("NP Comm ID:"), save->title_id,
+			_("Progress:"), sqlite3_column_int(res, 3), sqlite3_column_int(res, 2), sqlite3_column_int(res, 4),
+			CHAR_TRP_PLATINUM, _("Platinum:"), sqlite3_column_int(res, 6), sqlite3_column_int(res, 5),
+			CHAR_TRP_GOLD, _("Gold:"), sqlite3_column_int(res, 8), sqlite3_column_int(res, 7),
+			CHAR_TRP_SILVER, _("Silver:"), sqlite3_column_int(res, 10), sqlite3_column_int(res, 9),
+			CHAR_TRP_BRONZE, _("Bronze:"), sqlite3_column_int(res, 12), sqlite3_column_int(res, 11));
 
 		sqlite3_free(query);
 		sqlite3_finalize(res);
@@ -2946,16 +2924,12 @@ int get_save_details(const save_entry_t* save, char **details)
 
 	if(save->flags & SAVE_FLAG_LOCKED)
 	{
-		asprintf(details, "%s\n\n"
-			"Title ID: %s\n"
-			"Dir Name: %s\n"
-			"Blocks: %d\n"
-			"Account ID: %.16s\n",
+		asprintf(details, "%s\n\n%s %s\n%s %s\n%s %d\n%s %.16s\n",
 			save->path,
-			save->title_id,
-			save->dir_name,
-			save->blocks,
-			strchr(save->path, 'T') + 3);
+			_("Title ID:"), save->title_id,
+			_("Dir Name:"), save->dir_name,
+			_("Blocks:"), save->blocks,
+			_("Account ID:"), strchr(save->path, 'T') + 3);
 
 		return 1;
 	}
@@ -2976,26 +2950,18 @@ int get_save_details(const save_entry_t* save, char **details)
 			return 0;
 		}
 
-		asprintf(details, "%s\n\n"
-			"Title: %s\n"
-			"Subtitle: %s\n"
-			"Detail: %s\n"
-			"Date: %s\n"
-			"Dir Name: %s\n"
-			"Blocks: %d (%d Free)\n"
-			"Size: %d Kb\n"
-			"User ID: %08x\n"
-			"Account ID: %016llx\n",
+		asprintf(details, "%s\n\n%s %s\n%s %s\n%s %s\n%s %s\n%s %s\n"
+			"%s %d (%d %s)\n%s %d Kb\n%s %08x\n%s %016llx\n",
 			save->path,
-			sqlite3_column_text(res, 6),
-			sqlite3_column_text(res, 0),
-			sqlite3_column_text(res, 1),
-			sqlite3_column_text(res, 7),
-			save->dir_name,
-			save->blocks, sqlite3_column_int(res, 2),
-			sqlite3_column_int(res, 3),
-			sqlite3_column_int(res, 4),
-			sqlite3_column_int64(res, 5));
+			_("Title:"), sqlite3_column_text(res, 6),
+			_("Subtitle:"), sqlite3_column_text(res, 0),
+			_("Detail:"), sqlite3_column_text(res, 1),
+			_("Date:"), sqlite3_column_text(res, 7),
+			_("Dir Name:"), save->dir_name,
+			_("Blocks:"), save->blocks, sqlite3_column_int(res, 2), _("Free"),
+			_("Size:"), sqlite3_column_int(res, 3),
+			_("User ID:"), sqlite3_column_int(res, 4),
+			_("Account ID:"), sqlite3_column_int64(res, 5));
 
 		sqlite3_free(query);
 		sqlite3_finalize(res);
@@ -3019,21 +2985,14 @@ int get_save_details(const save_entry_t* save, char **details)
 	uint64_t* account_id = (uint64_t*) sfo_get_param_value(sfo, "ACCOUNT_ID");
 	sfo_params_ids_t* param_ids = (sfo_params_ids_t*) sfo_get_param_value(sfo, "PARAMS");
 
-	asprintf(details, "%s\n\n"
-		"Title: %s\n"
-		"Subtitle: %s\n"
-		"Detail: %s\n"
-		"Dir Name: %s\n"
-		"Blocks: %d\n"
-		"User ID: %08x\n"
-		"Account ID: %016lx\n",
-		save->path, save->name,
-		subtitle,
-		detail,
-		save->dir_name,
-		save->blocks,
+	asprintf(details, "%s\n\n%s %s\n%s %s\n%s %s\n%s %s\n%s %d\n%s %08x\n%s %016lx\n",
+		save->path, _("Title:"), save->name,
+		_("Subtitle:"), subtitle,
+		_("Detail:"), detail,
+		_("Dir Name:"), save->dir_name,
+		_("Blocks:"), save->blocks, _("User ID:"),
 		param_ids->user_id,
-		*account_id);
+		_("Account ID:"), *account_id);
 
 	sfo_free(sfo);
 	return 1;

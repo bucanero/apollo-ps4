@@ -6,6 +6,7 @@
 #ifndef LIBFONT_H
 #define LIBFONT_H
 
+#include <stddef.h>
 #include "menu.h"
 
 // max number of special characters
@@ -85,6 +86,9 @@ void RegisterSpecialCharacter(char value, short fy, float scale, png_texture* im
 // get width of string based on font
 
 int WidthFromStr(const char * str);
+void TruncateUtf8(char *str, size_t max_bytes);
+void FitStringToWidth(char *str, int max_width);
+float DrawStringLocalized(float x, float y, const char *msgid, int max_width);
 
 // function to draw one character
 

@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stdarg.h>
 #include <stdlib.h>
+#include <mini18n.h>
 
 #include "types.h"
 #include "libfont.h"
@@ -300,6 +301,23 @@ int WidthFromStr(const char * str)
 	return display_ttf_string(0, 0, str, 0, 0, font_datas.sx, font_datas.sy, &skip_icon);
 }
 
+void TruncateUtf8(char *str, size_t max_bytes)
+{
+	if (strlen(str) <= max_bytes)
+		return;
+
+	while (max_bytes > 0 && ((unsigned char)str[max_bytes] & 0xC0) == 0x80)
+		max_bytes--;
+
+	str[max_bytes] = '\0';
+}
+
+void FitStringToWidth(char *str, int max_width)
+{
+	while (*str && WidthFromStr(str) > max_width)
+		TruncateUtf8(str, strlen(str) - 1);
+}
+
 int WidthFromStrMono(u8 * str)
 {
     int w = 0;
@@ -561,6 +579,31 @@ float DrawString(float x, float y, const char *str)
 	display_ttf_string((int)x +2, (int)y +2, str, 0x00000000 | (font_datas.color & 0x000000ff), 0, font_datas.sx, font_datas.sy+4, &skip_icon);
 
 	return display_ttf_string((int)x, (int)y, str, font_datas.color, font_datas.bkcolor, font_datas.sx, font_datas.sy+4, &draw_icon);
+}
+
+float DrawStringLocalized(float x, float y, const char *msgid, int max_width)
+{
+	const char *text = _(msgid);
+	if (strcmp(text, msgid) == 0)
+		return DrawStringMono(x, y, text);
+
+	int sx = font_datas.sx;
+	int sy = font_datas.sy;
+	int width = WidthFromStr(text);
+	if (width > max_width)
+	{
+		int size = sx * max_width / width;
+		SetFontSize(size, sy * size / sx);
+		while (font_datas.sx > 8 && WidthFromStr(text) > max_width)
+		{
+			size = font_datas.sx - 1;
+			SetFontSize(size, sy * size / sx);
+		}
+	}
+
+	float end = DrawString(x, y, text);
+	SetFontSize(sx, sy);
+	return end;
 }
 
 float DrawFormatString(float x, float y, char *format, ...)

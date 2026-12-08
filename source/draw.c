@@ -3,6 +3,8 @@
 #include <unistd.h>
 #include <stdio.h>
 
+#define _i18n(str) (str)
+
 #define STBI_ASSERT(x)
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb/stb_image.h>
@@ -119,7 +121,10 @@ void DrawHeader_Ani(int icon, const char * hdrTitle, const char * headerSubTitle
 {
 	u8 icon_a = (u8)(((ani * 2) > 0xFF) ? 0xFF : (ani * 2));
 	char headerTitle[44];
-	snprintf(headerTitle, sizeof(headerTitle), "%.40s%s", hdrTitle, (strlen(hdrTitle) > 40 ? "..." : ""));
+	snprintf(headerTitle, sizeof(headerTitle), "%s", hdrTitle);
+	TruncateUtf8(headerTitle, 40);
+	if (strlen(hdrTitle) > 40)
+		strcat(headerTitle, "...");
 
 	//------------ Backgrounds
 	
@@ -150,10 +155,7 @@ void DrawHeader_Ani(int icon, const char * hdrTitle, const char * headerSubTitle
 		int width = (SCREEN_WIDTH - 75) - (MENU_ICON_OFF + MENU_TITLE_OFF + WidthFromStr(headerTitle)) - 30;
 		SetFontSize(APP_FONT_SIZE_SUBTITLE);
 		char * tName = strdup(headerSubTitle);
-		while (WidthFromStr(tName) > width)
-		{
-			tName[strlen(tName) - 1] = 0;
-		}
+		FitStringToWidth(tName, width);
 		SetFontAlign(FONT_ALIGN_RIGHT);
 		DrawString(SCREEN_WIDTH - 75, 35, tName);
 		free(tName);
@@ -164,7 +166,10 @@ void DrawHeader_Ani(int icon, const char * hdrTitle, const char * headerSubTitle
 void DrawHeader(int icon, int xOff, const char * hdrTitle, const char * headerSubTitle, u32 rgba, u32 bgrgba, int mode)
 {
 	char headerTitle[44];
-	snprintf(headerTitle, sizeof(headerTitle), "%.40s%s", hdrTitle, (strlen(hdrTitle) > 40 ? "..." : ""));
+	snprintf(headerTitle, sizeof(headerTitle), "%s", hdrTitle);
+	TruncateUtf8(headerTitle, 40);
+	if (strlen(hdrTitle) > 40)
+		strcat(headerTitle, "...");
 
 	//Background
 	DrawBackgroundTexture(xOff, (u8)bgrgba);
@@ -201,10 +206,7 @@ void DrawHeader(int icon, int xOff, const char * hdrTitle, const char * headerSu
 		int width = (SCREEN_WIDTH - 75) - (MENU_ICON_OFF + MENU_TITLE_OFF + WidthFromStr(headerTitle)) - 30;
 		SetFontSize(APP_FONT_SIZE_SUBTITLE);
 		char * tName = strdup(headerSubTitle);
-		while (WidthFromStr(tName) > width)
-		{
-			tName[strlen(tName) - 1] = 0;
-		}
+		FitStringToWidth(tName, width);
 		SetFontAlign(FONT_ALIGN_RIGHT);
 		DrawString(SCREEN_WIDTH - 75, 35, tName);
 		free(tName);
@@ -274,7 +276,7 @@ static void drawJar(uint8_t idx, int pos_x, int pos_y, const char* text, uint8_t
 		DrawTexture(&menu_textures[idx + JAR_COLUMNS], pos_x, pos_y, 0, menu_textures[idx + JAR_COLUMNS].width, menu_textures[idx + JAR_COLUMNS].height, 0xffffff00 | alpha);
 
 	SetFontColor(APP_FONT_MENU_COLOR | (alpha == 0xFF ? (active ? 0xFF : 0x20) : alpha), 0);
-	DrawStringMono(pos_x + (menu_textures[idx].width / 2), pos_y - 50, text);
+	DrawStringLocalized(pos_x + (menu_textures[idx].width / 2), pos_y - 50, text, column_2_png_x - column_1_png_x - 16);
 }
 
 static void _drawColumn(uint8_t idx, int pos_x, int pos_y, uint8_t alpha)
@@ -303,25 +305,25 @@ static void drawJars(uint8_t alpha)
 	SetCurrentFont(font_adonais_regular);
 
 	//Trophies
-	drawJar(jar_trophy_png_index, jar_empty_png_x, jar_empty_png_y, (alpha == 0xFF ? "Trophies" : ""), alpha);
+	drawJar(jar_trophy_png_index, jar_empty_png_x, jar_empty_png_y, (alpha == 0xFF ? _i18n("Trophies") : ""), alpha);
 
 	//USB save
-	drawJar(jar_usb_png_index, jar_usb_png_x, jar_usb_png_y, (alpha == 0xFF ? "USB Saves" : ""), alpha);
+	drawJar(jar_usb_png_index, jar_usb_png_x, jar_usb_png_y, (alpha == 0xFF ? _i18n("USB Saves") : ""), alpha);
 	
 	//HDD save
-	drawJar(jar_hdd_png_index, jar_hdd_png_x, jar_hdd_png_y, (alpha == 0xFF ? "HDD Saves" : ""), alpha);
+	drawJar(jar_hdd_png_index, jar_hdd_png_x, jar_hdd_png_y, (alpha == 0xFF ? _i18n("HDD Saves") : ""), alpha);
 
 	//Online cheats
-	drawJar(jar_db_png_index, jar_db_png_x, jar_db_png_y, (alpha == 0xFF ? (apollo_config.online_opt ? "FTP Server" : "Online DB") : ""), alpha);
+	drawJar(jar_db_png_index, jar_db_png_x, jar_db_png_y, (alpha == 0xFF ? (apollo_config.online_opt ? _i18n("FTP Server") : _i18n("Online DB")) : ""), alpha);
 	
 	//User Backup
-	drawJar(jar_bup_png_index, jar_bup_png_x, jar_bup_png_y, (alpha == 0xFF ? "User Tools" : ""), alpha);
+	drawJar(jar_bup_png_index, jar_bup_png_x, jar_bup_png_y, (alpha == 0xFF ? _i18n("User Tools") : ""), alpha);
 
 	//Options
-	drawJar(jar_opt_png_index, jar_opt_png_x, jar_opt_png_y, (alpha == 0xFF ? "Settings" : ""), alpha);
+	drawJar(jar_opt_png_index, jar_opt_png_x, jar_opt_png_y, (alpha == 0xFF ? _i18n("Settings") : ""), alpha);
 	
 	//About
-	drawJar(jar_about_png_index, jar_about_png_x, jar_about_png_y, (alpha == 0xFF ? "About" : ""), alpha);
+	drawJar(jar_about_png_index, jar_about_png_x, jar_about_png_y, (alpha == 0xFF ? _i18n("About") : ""), alpha);
 
 	SetFontAlign(FONT_ALIGN_LEFT);
 }

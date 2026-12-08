@@ -342,9 +342,7 @@ static void DrawGameList(int selIndex, list_t * games, u8 alpha)
 			if (item->name)
 			{
 				char * nBuffer = strdup(item->name);
-				int game_name_width = 0;
-				while ((game_name_width = WidthFromStr(nBuffer)) > 0 && (MENU_ICON_OFF + (MENU_TITLE_OFF * 1) + game_name_width) > ((SCREEN_WIDTH - 40) - (MENU_ICON_OFF * 5)))
-					nBuffer[strlen(nBuffer) - 1] = '\0';
+				FitStringToWidth(nBuffer, (SCREEN_WIDTH - 40) - (MENU_ICON_OFF * 6) - MENU_TITLE_OFF);
 				DrawString(MENU_ICON_OFF + (MENU_TITLE_OFF * 1), game_y, nBuffer);
 				free(nBuffer);
 			}
@@ -427,7 +425,7 @@ static void DrawCheatsList(int selIndex, save_entry_t* game, u8 alpha)
                 SetFontSize((int)(y_inc * 1.0), (int)(y_inc * 0.6));
                 SetFontAlign(FONT_ALIGN_CENTER);
 				SetFontColor(APP_FONT_TAG_COLOR | a, 0);
-                DrawString(MENU_ICON_OFF + ((MENU_TITLE_OFF * 3) - 15) / 2, game_y + 5, "select");
+                DrawString(MENU_ICON_OFF + ((MENU_TITLE_OFF * 3) - 15) / 2, game_y + 5, _("select"));
                 SetFontAlign(FONT_ALIGN_LEFT);
                 SetFontSize(APP_FONT_SIZE_SELECTION);
                 

@@ -25,7 +25,7 @@ int TTFLoadFont(int set, const char * path, void * from_memory, int size_from_me
     f_face[set] = 0;
 
     if(path) {
-        if(FT_New_Face(freetype, path, 0, &face[set])<0) return -1;
+        if(FT_New_Face(freetype, path, 0, &face[set]) != 0) return -1;
     } else {
         if(FT_New_Memory_Face(freetype, from_memory, size_from_memory, 0, &face[set])) return -1;
         }
@@ -365,14 +365,15 @@ int display_ttf_string(int posx, int posy, const char *string, u32 color, u32 bk
 
             FT_UInt index;
 
-            if(f_face[0] && (index = FT_Get_Char_Index(face[0], ttf_char))!=0 
+            // The optional locale font keeps Latin letters and accents in the same face.
+            if(f_face[3] && (index = FT_Get_Char_Index(face[3], ttf_char))!=0
+                && !FT_Load_Glyph(face[3], index, FT_LOAD_RENDER )) slot = face[3]->glyph;
+            else if(f_face[0] && (index = FT_Get_Char_Index(face[0], ttf_char))!=0
                 && !FT_Load_Glyph(face[0], index, FT_LOAD_RENDER )) slot = face[0]->glyph;
             else if(f_face[1] && (index = FT_Get_Char_Index(face[1], ttf_char))!=0 
                 && !FT_Load_Glyph(face[1], index, FT_LOAD_RENDER )) slot = face[1]->glyph;
             else if(f_face[2] && (index = FT_Get_Char_Index(face[2], ttf_char))!=0 
                 && !FT_Load_Glyph(face[2], index, FT_LOAD_RENDER )) slot = face[2]->glyph;
-            else if(f_face[3] && (index = FT_Get_Char_Index(face[3], ttf_char))!=0 
-                && !FT_Load_Glyph(face[3], index, FT_LOAD_RENDER )) slot = face[3]->glyph;
             else ttf_char = 0;
 
             if(ttf_char!=0) {

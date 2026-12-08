@@ -1209,3 +1209,180 @@ msgstr ""
 #: menu_main.c
 msgid "Error! Couldn't save changes to:"
 msgstr ""
+
+#: menu_about.c
+msgid "Developer"
+msgstr ""
+
+#: menu_about.c
+msgid "credits"
+msgstr ""
+
+#: menu_about.c
+msgid "GUI design"
+msgstr ""
+
+#: menu_about.c
+msgid "Artemis code"
+msgstr ""
+
+#: menu_about.c
+msgid "User ID"
+msgstr ""
+
+#: menu_about.c
+msgid "Account ID"
+msgstr ""
+
+#: menu_about.c
+msgid "Console PSID"
+msgstr ""
+
+#: menu_about.c
+msgid "PlayStation 4 version"
+msgstr ""
+
+#: menu_about.c
+msgid "in memory of Leon & Luna"
+msgstr ""
+
+#: menu_about.c
+msgid "... in memory of Leon & Luna - may your days be filled with eternal joy ..."
+msgstr ""
+
+#: menu_cheats.c
+msgid "select"
+msgstr ""
+
+#: menu_main.c
+#, c-format
+msgid "Error getting details (%s)"
+msgstr ""
+
+#: saves.c
+msgid "PS1 Save"
+msgstr ""
+
+#: saves.c
+msgid "PS2 Save"
+msgstr ""
+
+#: saves.c
+msgid "Dreamcast VMU Save"
+msgstr ""
+
+#: saves.c
+msgid "Game:"
+msgstr ""
+
+#: saves.c
+msgid "Title ID:"
+msgstr ""
+
+#: saves.c
+msgid "File:"
+msgstr ""
+
+#: saves.c
+msgid "Folder:"
+msgstr ""
+
+#: saves.c
+msgid "Icon:"
+msgstr ""
+
+#: saves.c
+msgid "VMU Title:"
+msgstr ""
+
+#: saves.c
+msgid "Type:"
+msgstr ""
+
+#: saves.c
+msgid "Game"
+msgstr ""
+
+#: saves.c
+msgid "Data"
+msgstr ""
+
+#: saves.c
+msgid " (Copy Protected)"
+msgstr ""
+
+#: saves.c
+msgid "Size:"
+msgstr ""
+
+#: saves.c
+msgid "blocks"
+msgstr ""
+
+#: saves.c
+msgid "Date:"
+msgstr ""
+
+#: saves.c
+msgid "Title:"
+msgstr ""
+
+#: saves.c
+msgid "Trophy-Set Details"
+msgstr ""
+
+#: saves.c
+msgid "Description:"
+msgstr ""
+
+#: saves.c
+msgid "NP Comm ID:"
+msgstr ""
+
+#: saves.c
+msgid "Progress:"
+msgstr ""
+
+#: saves.c
+msgid "Platinum:"
+msgstr ""
+
+#: saves.c
+msgid "Gold:"
+msgstr ""
+
+#: saves.c
+msgid "Silver:"
+msgstr ""
+
+#: saves.c
+msgid "Bronze:"
+msgstr ""
+
+#: saves.c
+msgid "Dir Name:"
+msgstr ""
+
+#: saves.c
+msgid "Blocks:"
+msgstr ""
+
+#: saves.c
+msgid "Account ID:"
+msgstr ""
+
+#: saves.c
+msgid "Subtitle:"
+msgstr ""
+
+#: saves.c
+msgid "Detail:"
+msgstr ""
+
+#: saves.c
+msgid "Free"
+msgstr ""
+
+#: saves.c
+msgid "User ID:"
+msgstr ""

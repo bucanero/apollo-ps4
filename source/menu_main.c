@@ -143,7 +143,7 @@ static code_entry_t* LoadSaveDetails(const save_entry_t* save)
 	centry->name = strdup(save->title_id);
 
 	if (!get_save_details(save, &centry->codes))
-		asprintf(&centry->codes, "Error getting details (%s)", save->name);
+		asprintf(&centry->codes, _("Error getting details (%s)"), save->name);
 
 	LOG("%s", centry->codes);
 	return (centry);

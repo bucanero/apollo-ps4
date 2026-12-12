@@ -4,6 +4,7 @@
 #include <orbis/SaveData.h>
 #include <mini18n.h>
 
+#include "lan_host.h"
 #include "orbisPad.h"
 #include "saves.h"
 #include "menu.h"
@@ -197,6 +198,14 @@ static void SetMenu(int id)
 			break;
 
 		case MENU_ONLINE_DB: //Cheats Online Menu
+			// leaving a LAN host: back to the configured Online DB next time
+			if (lan_db_url[0] && id == MENU_MAIN_SCREEN)
+			{
+				lan_db_url[0] = 0;
+				UnloadGameList(online_saves.list);
+				online_saves.list = NULL;
+			}
+
 			if (online_filter_changed && id == MENU_MAIN_SCREEN)
 			{
 				online_filter_changed = 0;
@@ -424,8 +433,15 @@ static void SetMenu(int id)
 			else if (selected_entry->flags & SAVE_FLAG_HDD)
 				snprintf(iconfile, sizeof(iconfile), SAVE_ICON_PATH_HDD "%s/%s_icon0.png", apollo_config.user_id, selected_entry->title_id, selected_entry->dir_name);
 
-			if (file_exists(iconfile) == SUCCESS)
-				LoadMenuTexture(iconfile, icon_png_file_index);
+			if (file_exists(iconfile) == SUCCESS && LoadMenuTexture(iconfile, icon_png_file_index) &&
+				(selected_entry->flags & SAVE_FLAG_ONLINE) && menu_textures[icon_png_file_index].width <= 32 &&
+				menu_textures[icon_png_file_index].height <= 32)
+			{
+				// a card save's icon from the online DB or a LAN host (DC 32x32, PS1 16x16):
+				// shown as large as the card's own saves' icons
+				menu_textures[icon_png_file_index].width = 128;
+				menu_textures[icon_png_file_index].height = 128;
+			}
 
 			if (apollo_config.doAni && menu_id != MENU_PATCH_VIEW && menu_id != MENU_CODE_OPTIONS)
 				Draw_CheatsMenu_Selection_Ani();
@@ -996,6 +1012,30 @@ static void doSaveDetailsMenu(void)
 	Draw_CheatsMenu_View(selected_entry->name);
 }
 
+static void openLanHost(void)
+{
+	if (online_saves.list)
+	{
+		UnloadGameList(online_saves.list);
+		online_saves.list = NULL;
+	}
+
+	SetMenu(MENU_ONLINE_DB);
+
+	// the host's lists couldn't be read: stay here, with the configured DB
+	if (menu_id != MENU_ONLINE_DB)
+	{
+		lan_db_url[0] = 0;
+		return;
+	}
+
+	// SetMenu() only records where a menu was opened from when that isn't the
+	// menu it was opened from itself: opened here, from the patch menu, the
+	// Online DB would never be recorded as the games' menu, and leaving a game
+	// would come back here. Its own way back is the main screen anyway.
+	last_menu_id[MENU_ONLINE_DB] = MENU_MAIN_SCREEN;
+}
+
 static void doPatchMenu(void)
 {
 	// Check the pads.
@@ -1016,6 +1056,14 @@ static void doPatchMenu(void)
 
 		if (selected_centry->type == PATCH_COMMAND)
 			execCodeCommand(selected_centry, selected_centry->codes);
+
+		// "Find saves on LAN" picked a host: browse it in the Online DB menu
+		if (lan_connect_request)
+		{
+			lan_connect_request = 0;
+			openLanHost();
+			return;
+		}
 
 		if (selected_centry->activated)
 		{

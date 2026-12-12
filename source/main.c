@@ -15,6 +15,7 @@
 #include <orbis/SystemService.h>
 #include <mini18n.h>
 
+#include "lan_host.h"
 #include "saves.h"
 #include "sfo.h"
 #include "util.h"
@@ -471,6 +472,12 @@ void update_trophy_path(char* path)
 
 void update_db_path(char* path)
 {
+	if (lan_db_url[0])
+	{
+		strcpy(path, lan_db_url);
+		return;
+	}
+
 	if (apollo_config.online_opt)
 	{
 		sprintf(path, "%s%016lX/", apollo_config.ftp_url, apollo_config.account_id);
@@ -519,7 +526,7 @@ static void registerSpecialChars(void)
 	RegisterSpecialCharacter(CHAR_TAG_PS4, 2, 1.5, &menu_textures[tag_ps4_png_index]);
 	RegisterSpecialCharacter(CHAR_TAG_PSP, 2, 1.5, &menu_textures[tag_psp_png_index]);
 	RegisterSpecialCharacter(CHAR_TAG_PSV, 2, 1.5, &menu_textures[tag_psv_png_index]);
-	RegisterSpecialCharacter(CHAR_TAG_DC, 2, 1.5, &menu_textures[tag_dc_png_index]);
+	RegisterSpecialCharacter(CHAR_TAG_DC, 0, 1.5, &menu_textures[tag_dc_png_index]);
 	RegisterSpecialCharacter(CHAR_TAG_VMC, 2, 1.0, &menu_textures[tag_vmc_png_index]);
 	RegisterSpecialCharacter(CHAR_TAG_LOCKED, 0, 1.3, &menu_textures[tag_lock_png_index]);
 	RegisterSpecialCharacter(CHAR_TAG_OWNER, 0, 1.3, &menu_textures[tag_own_png_index]);
@@ -592,6 +599,7 @@ s32 main(s32 argc, const char* argv[])
 
 	dbglogger_init();
 #endif
+//	dbglogger_init_mode(TCP_LOGGER, "192.168.1.216", 12345);
 
 	// Initialize SDL functions
 	LOG("Initializing SDL");

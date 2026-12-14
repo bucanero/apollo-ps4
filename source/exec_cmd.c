@@ -917,13 +917,40 @@ static void hostSavesLAN(void)
 
 	lan_host_count(&ps4, &ps2, &ps1, &dc);
 	LOG("LAN host on http://%s:8080/db/", info.ip_address);
-	show_message("%s\nhttp://%s:8080/db/\n\nPS4: %d  PS2: %d  PS1: %d  DC: %d\n\n%s\n%s",
-		_("Sharing saves on the LAN. Online DB URL:"), info.ip_address, ps4, ps2, ps1, dc,
+	show_message("%s\n%s %s\n\nPS4: %d  PS2: %d  PS1: %d  DC: %d\n\n%s\n%s",
+		_("Sharing saves on the LAN."), _("Host IP:"), info.ip_address, ps4, ps2, ps1, dc,
 		_("Other Apollo apps can find this system with \"Find saves on LAN\"."), _("Press OK to stop the Server."));
 
 	init_loading_screen(_("Stopping server..."));
 	lan_host_stop();
 	stop_loading_screen();
+}
+
+// Asks for the IP of a host that discovery didn't find, prefilled with this
+// system's subnet ("192.168.1."). The port and path are always the standard
+// ones (see lan_host_url_ip). Returns 1 with the IP, as a.b.c.d, in `ip`.
+static int ask_host_ip(char* ip, size_t len)
+{
+	char text[32] = "", url[64];
+	unsigned int a, b, c, d;
+	char* dot;
+
+	if (lan_local_ip(text, sizeof(text)) && (dot = strrchr(text, '.')) != NULL)
+		dot[1] = 0;
+	else
+		text[0] = 0;
+
+	if (!osk_dialog_get_text(_("Enter the host's IP address"), text, sizeof(text)))
+		return 0;
+
+	if (!lan_host_url_ip(text, url, sizeof(url)) || sscanf(text, "%u.%u.%u.%u", &a, &b, &c, &d) != 4)
+	{
+		show_message("%s\n%s", _("Error! Invalid IP address:"), text);
+		return 0;
+	}
+
+	snprintf(ip, len, "%u.%u.%u.%u", a, b, c, d);
+	return 1;
 }
 
 #define LAN_MAX_HOSTS   8
@@ -934,9 +961,9 @@ static void connectLAN(void)
 {
 	lan_disc_host_t hosts[LAN_MAX_HOSTS];
 	char labels[LAN_MAX_HOSTS][128];
-	const char* opts[LAN_MAX_HOSTS + 1];
-	char sys_name[64], url[256];
-	int n, sel, ok;
+	const char* opts[LAN_MAX_HOSTS + 2];
+	char sys_name[64], url[256], ip[16];
+	int n, sel, ok, port = LAN_HOST_PORT;
 
 	snprintf(sys_name, sizeof(sys_name), "%s", (char*) orbis_host_callback(APOLLO_HOST_SYS_NAME, NULL));
 
@@ -947,12 +974,6 @@ static void connectLAN(void)
 	if (n < 0)
 	{
 		show_message("%s", _("Error! No network connection"));
-		return;
-	}
-
-	if (n == 0)
-	{
-		show_message("%s\n%s", _("No Apollo hosts found on the LAN."), _("Start \"Share saves on LAN\" on the other system, and try again."));
 		return;
 	}
 
@@ -970,25 +991,48 @@ static void connectLAN(void)
 			snprintf(labels[i], sizeof(labels[i]), "%s  (%s)", hosts[i].ip, plat);
 		opts[i] = labels[i];
 	}
-	opts[n] = NULL;
+	opts[n] = _("Enter host IP manually");
+	opts[n + 1] = NULL;
 
-	sel = show_multi_dialog(opts, _("Select a host"));
+	// none found: discovery may be blocked on this network (AP or client
+	// isolation), while the host can still be reached at its IP
+	if (n == 0)
+		sel = show_dialog(DIALOG_TYPE_YESNO, "%s\n%s\n\n%s", _("No Apollo hosts found on the LAN."),
+			_("Start \"Share saves on LAN\" on the other system, and try again."), _("Enter the host's IP address?")) ? 0 : -1;
+	else
+		sel = show_multi_dialog(opts, _("Select a host"));
+
 	if (sel < 0)
 		return;
 
-	if (!lan_host_url(&hosts[sel], url, sizeof(url)) || strlen(url) >= sizeof(lan_db_url))
+	// the last option: a host's IP, typed in
+	if (sel == n)
+	{
+		if (!ask_host_ip(ip, sizeof(ip)) || !lan_host_url_ip(ip, url, sizeof(url)))
+			return;
+		port = LAN_HOST_PORT;
+	}
+	else
+	{
+		char p[8] = "8080";
+
+		lan_disc_get_field(hosts[sel].info, "port", p, sizeof(p));
+		port = atoi(p);
+		snprintf(ip, sizeof(ip), "%s", hosts[sel].ip);
+		if (!lan_host_url(&hosts[sel], url, sizeof(url)))
+			return;
+	}
+
+	if (strlen(url) >= sizeof(lan_db_url))
 		return;
 
 	// a system that answers discovery may still not serve saves (another
 	// program on the port, a firewall): check before leaving this menu
 	init_loading_screen(_("Connecting..."));
 	{
-		char port[8] = "8080";
-
 		// a short TCP connect first: some systems' HTTP downloads can't time
 		// out while connecting (PS3: curl's sockets stay blocking)
-		lan_disc_get_field(hosts[sel].info, "port", port, sizeof(port));
-		ok = lan_disc_tcp_check(hosts[sel].ip, atoi(port), 3000) &&
+		ok = lan_disc_tcp_check(ip, port, 3000) &&
 			http_download(url, "", APOLLO_LOCAL_CACHE "lanhost.html", 0);
 	}
 	stop_loading_screen();

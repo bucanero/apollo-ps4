@@ -4,6 +4,9 @@
 #include <stddef.h>
 #include <lan_discovery.h>
 
+// The port every Apollo host serves its saves on (as an Online DB at /db/)
+#define LAN_HOST_PORT       8080
+
 // LAN save sharing: see source/lan_host.c
 
 // Host: indexes the saves and starts the web server (port 8080) and the
@@ -24,6 +27,14 @@ int lan_find_hosts(const char* sys_name, lan_disc_host_t* hosts, int max_hosts);
 
 // A host's Online DB URL ("http://<ip>:<port>/db/"). Returns 1 if it fits.
 int lan_host_url(const lan_disc_host_t* h, char* url, size_t len);
+
+// This system's IP address on the LAN (a dotted quad). Returns 1 if it has one.
+int lan_local_ip(char* ip, size_t len);
+
+// The Online DB URL of a host at `ip`, typed in by the user when discovery
+// doesn't find it: always the standard port and path ("http://<ip>:8080/db/").
+// Returns 1 if ip is an IPv4 address (a.b.c.d) and the URL fits.
+int lan_host_url_ip(const char* ip, char* url, size_t len);
 
 // While set, the Online DB menu reads this URL instead of the configured one
 extern char lan_db_url[256];

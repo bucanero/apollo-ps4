@@ -1606,9 +1606,9 @@ int ReadBackupCodes(save_entry_t * bup)
 		list_append(bup->codes, cmd);
 		cmd = _createCmdCode(PATCH_COMMAND, CHAR_ICON_NET " ", _("Local Web Server (full system access)"), CMD_NET_WEBSERVER);
 		list_append(bup->codes, cmd);
-		cmd = _createCmdCode(PATCH_COMMAND, CHAR_ICON_NET " ", _("Share saves on LAN (host)"), CMD_NET_LAN_HOST);
+		cmd = _createCmdCode(PATCH_COMMAND, CHAR_ICON_NET " ", _("LAN Save Sharing: Connect to a host"), CMD_NET_LAN_CONNECT);
 		list_append(bup->codes, cmd);
-		cmd = _createCmdCode(PATCH_COMMAND, CHAR_ICON_NET " ", _("Find saves on LAN (connect to a host)"), CMD_NET_LAN_CONNECT);
+		cmd = _createCmdCode(PATCH_COMMAND, CHAR_ICON_NET " ", _("LAN Save Sharing: Start host mode"), CMD_NET_LAN_HOST);
 		list_append(bup->codes, cmd);
 		cmd = _createCmdCode(PATCH_COMMAND, CHAR_ICON_NET " ", _("Toggle Web Browser history"), CMD_BROWSER_HISTORY);
 		list_append(bup->codes, cmd);

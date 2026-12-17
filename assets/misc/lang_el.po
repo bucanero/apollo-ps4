@@ -1213,3 +1213,71 @@ msgstr "Εφαρμογή αλλαγών"
 #: menu_main.c
 msgid "Error! Couldn't save changes to:"
 msgstr "Σφάλμα! Αποτυχία αποθήκευσης αλλαγών σε:"
+
+#: saves.c
+msgid "LAN Save Sharing: Connect to a host"
+msgstr "Κοινή χρήση αποθηκεύσεων LAN: Σύνδεση σε κεντρικό υπολογιστή"
+
+#: saves.c
+msgid "LAN Save Sharing: Start host mode"
+msgstr "Κοινή χρήση αποθηκεύσεων LAN: Έναρξη λειτουργίας κεντρικού υπολογιστή"
+
+#: exec_cmd.c
+msgid "Sharing saves on the LAN."
+msgstr "Κοινή χρήση αποθηκεύσεων στο LAN."
+
+#: exec_cmd.c
+msgid "Host IP:"
+msgstr "IP κεντρικού υπολογιστή:"
+
+#: exec_cmd.c
+msgid "Other Apollo apps can now connect to this system."
+msgstr "Άλλες εφαρμογές Apollo μπορούν τώρα να συνδεθούν σε αυτό το σύστημα."
+
+#: exec_cmd.c
+msgid "Select a host"
+msgstr "Επιλέξτε κεντρικό υπολογιστή"
+
+#: exec_cmd.c
+msgid "Enter host IP manually"
+msgstr "Χειροκίνητη εισαγωγή IP κεντρικού υπολογιστή"
+
+#: exec_cmd.c
+msgid "Enter the host's IP address"
+msgstr "Εισαγάγετε τη διεύθυνση IP του κεντρικού υπολογιστή"
+
+#: exec_cmd.c
+msgid "Error! Invalid IP address:"
+msgstr "Σφάλμα! Μη έγκυρη διεύθυνση IP:"
+
+#: exec_cmd.c
+msgid "Error! The host isn't answering:"
+msgstr "Σφάλμα! Ο κεντρικός υπολογιστής δεν απαντά:"
+
+#: dialog.c
+msgid "OK"
+msgstr "OK"
+
+#: dialog.c
+msgid "Cancel"
+msgstr "Άκυρο"
+
+#: exec_cmd.c
+msgid "Error! No network connection"
+msgstr "Σφάλμα! Δεν υπάρχει σύνδεση δικτύου"
+
+#: exec_cmd.c
+msgid "Searching for hosts..."
+msgstr "Αναζήτηση κεντρικών υπολογιστών..."
+
+#: exec_cmd.c
+msgid "Connecting..."
+msgstr "Σύνδεση..."
+
+#: exec_cmd.c
+msgid "Reading saves..."
+msgstr "Ανάγνωση αποθηκεύσεων..."
+
+#: exec_cmd.c
+msgid "Stopping server..."
+msgstr "Διακοπή διακομιστή..."

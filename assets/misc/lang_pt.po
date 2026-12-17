@@ -1213,3 +1213,71 @@ msgstr "Aplicar Alterações"
 #: menu_main.c
 msgid "Error! Couldn't save changes to:"
 msgstr "Erro! Não foi possível salvar as alterações em:"
+
+#: saves.c
+msgid "LAN Save Sharing: Connect to a host"
+msgstr "Compartilhar dados salvos na LAN: Conectar a um host"
+
+#: saves.c
+msgid "LAN Save Sharing: Start host mode"
+msgstr "Compartilhar dados salvos na LAN: Iniciar modo host"
+
+#: exec_cmd.c
+msgid "Sharing saves on the LAN."
+msgstr "Compartilhando dados salvos na LAN."
+
+#: exec_cmd.c
+msgid "Host IP:"
+msgstr "IP do host:"
+
+#: exec_cmd.c
+msgid "Other Apollo apps can now connect to this system."
+msgstr "Outros apps Apollo já podem se conectar a este sistema."
+
+#: exec_cmd.c
+msgid "Select a host"
+msgstr "Selecione um host"
+
+#: exec_cmd.c
+msgid "Enter host IP manually"
+msgstr "Digitar o IP do host manualmente"
+
+#: exec_cmd.c
+msgid "Enter the host's IP address"
+msgstr "Digite o endereço IP do host"
+
+#: exec_cmd.c
+msgid "Error! Invalid IP address:"
+msgstr "Erro! Endereço IP inválido:"
+
+#: exec_cmd.c
+msgid "Error! The host isn't answering:"
+msgstr "Erro! O host não está respondendo:"
+
+#: dialog.c
+msgid "OK"
+msgstr "OK"
+
+#: dialog.c
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: exec_cmd.c
+msgid "Error! No network connection"
+msgstr "Erro! Sem conexão de rede"
+
+#: exec_cmd.c
+msgid "Searching for hosts..."
+msgstr "Procurando hosts..."
+
+#: exec_cmd.c
+msgid "Connecting..."
+msgstr "Conectando..."
+
+#: exec_cmd.c
+msgid "Reading saves..."
+msgstr "Lendo dados salvos..."
+
+#: exec_cmd.c
+msgid "Stopping server..."
+msgstr "Parando servidor..."

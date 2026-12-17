@@ -1212,3 +1212,71 @@ msgstr "변경 사항 적용"
 #: menu_main.c
 msgid "Error! Couldn't save changes to:"
 msgstr "오류! 변경 사항을 저장할 수 없습니다:"
+
+#: saves.c
+msgid "LAN Save Sharing: Connect to a host"
+msgstr "LAN 세이브 공유: 호스트에 연결"
+
+#: saves.c
+msgid "LAN Save Sharing: Start host mode"
+msgstr "LAN 세이브 공유: 호스트 모드 시작"
+
+#: exec_cmd.c
+msgid "Sharing saves on the LAN."
+msgstr "LAN에서 세이브를 공유하는 중입니다."
+
+#: exec_cmd.c
+msgid "Host IP:"
+msgstr "호스트 IP:"
+
+#: exec_cmd.c
+msgid "Other Apollo apps can now connect to this system."
+msgstr "이제 다른 Apollo 앱이 이 시스템에 연결할 수 있습니다."
+
+#: exec_cmd.c
+msgid "Select a host"
+msgstr "호스트 선택"
+
+#: exec_cmd.c
+msgid "Enter host IP manually"
+msgstr "호스트 IP 직접 입력"
+
+#: exec_cmd.c
+msgid "Enter the host's IP address"
+msgstr "호스트의 IP 주소를 입력하세요"
+
+#: exec_cmd.c
+msgid "Error! Invalid IP address:"
+msgstr "오류! 잘못된 IP 주소:"
+
+#: exec_cmd.c
+msgid "Error! The host isn't answering:"
+msgstr "오류! 호스트가 응답하지 않습니다:"
+
+#: dialog.c
+msgid "OK"
+msgstr "확인"
+
+#: dialog.c
+msgid "Cancel"
+msgstr "취소"
+
+#: exec_cmd.c
+msgid "Error! No network connection"
+msgstr "오류! 네트워크에 연결되어 있지 않습니다"
+
+#: exec_cmd.c
+msgid "Searching for hosts..."
+msgstr "호스트 검색 중..."
+
+#: exec_cmd.c
+msgid "Connecting..."
+msgstr "연결 중..."
+
+#: exec_cmd.c
+msgid "Reading saves..."
+msgstr "세이브 읽는 중..."
+
+#: exec_cmd.c
+msgid "Stopping server..."
+msgstr "서버 중지 중..."

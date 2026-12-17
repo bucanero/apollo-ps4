@@ -1209,3 +1209,71 @@ msgstr "应用修改"
 #: menu_main.c
 msgid "Error! Couldn't save changes to:"
 msgstr "错误！无法保存修改至："
+
+#: saves.c
+msgid "LAN Save Sharing: Connect to a host"
+msgstr "局域网存档共享：连接到主机"
+
+#: saves.c
+msgid "LAN Save Sharing: Start host mode"
+msgstr "局域网存档共享：启动主机模式"
+
+#: exec_cmd.c
+msgid "Sharing saves on the LAN."
+msgstr "正在局域网上共享存档。"
+
+#: exec_cmd.c
+msgid "Host IP:"
+msgstr "主机 IP："
+
+#: exec_cmd.c
+msgid "Other Apollo apps can now connect to this system."
+msgstr "其他 Apollo 应用现在可以连接到此系统。"
+
+#: exec_cmd.c
+msgid "Select a host"
+msgstr "选择主机"
+
+#: exec_cmd.c
+msgid "Enter host IP manually"
+msgstr "手动输入主机 IP"
+
+#: exec_cmd.c
+msgid "Enter the host's IP address"
+msgstr "输入主机的 IP 地址"
+
+#: exec_cmd.c
+msgid "Error! Invalid IP address:"
+msgstr "错误！无效的 IP 地址："
+
+#: exec_cmd.c
+msgid "Error! The host isn't answering:"
+msgstr "错误！主机没有响应："
+
+#: dialog.c
+msgid "OK"
+msgstr "确定"
+
+#: dialog.c
+msgid "Cancel"
+msgstr "取消"
+
+#: exec_cmd.c
+msgid "Error! No network connection"
+msgstr "错误！没有网络连接"
+
+#: exec_cmd.c
+msgid "Searching for hosts..."
+msgstr "正在搜索主机..."
+
+#: exec_cmd.c
+msgid "Connecting..."
+msgstr "正在连接..."
+
+#: exec_cmd.c
+msgid "Reading saves..."
+msgstr "正在读取存档..."
+
+#: exec_cmd.c
+msgid "Stopping server..."
+msgstr "正在停止服务器..."

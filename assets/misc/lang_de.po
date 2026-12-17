@@ -1214,3 +1214,71 @@ msgstr "Änderungen übernehmen"
 #: menu_main.c
 msgid "Error! Couldn't save changes to:"
 msgstr "Fehler! Änderungen konnten nicht gespeichert werden in:"
+
+#: saves.c
+msgid "LAN Save Sharing: Connect to a host"
+msgstr "LAN-Spielstandfreigabe: Mit einem Host verbinden"
+
+#: saves.c
+msgid "LAN Save Sharing: Start host mode"
+msgstr "LAN-Spielstandfreigabe: Host-Modus starten"
+
+#: exec_cmd.c
+msgid "Sharing saves on the LAN."
+msgstr "Spielstände werden im LAN freigegeben."
+
+#: exec_cmd.c
+msgid "Host IP:"
+msgstr "Host-IP:"
+
+#: exec_cmd.c
+msgid "Other Apollo apps can now connect to this system."
+msgstr "Andere Apollo-Apps können sich jetzt mit diesem System verbinden."
+
+#: exec_cmd.c
+msgid "Select a host"
+msgstr "Host auswählen"
+
+#: exec_cmd.c
+msgid "Enter host IP manually"
+msgstr "Host-IP manuell eingeben"
+
+#: exec_cmd.c
+msgid "Enter the host's IP address"
+msgstr "IP-Adresse des Hosts eingeben"
+
+#: exec_cmd.c
+msgid "Error! Invalid IP address:"
+msgstr "Fehler! Ungültige IP-Adresse:"
+
+#: exec_cmd.c
+msgid "Error! The host isn't answering:"
+msgstr "Fehler! Der Host antwortet nicht:"
+
+#: dialog.c
+msgid "OK"
+msgstr "OK"
+
+#: dialog.c
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: exec_cmd.c
+msgid "Error! No network connection"
+msgstr "Fehler! Keine Netzwerkverbindung"
+
+#: exec_cmd.c
+msgid "Searching for hosts..."
+msgstr "Suche nach Hosts..."
+
+#: exec_cmd.c
+msgid "Connecting..."
+msgstr "Verbinden..."
+
+#: exec_cmd.c
+msgid "Reading saves..."
+msgstr "Spielstände werden gelesen..."
+
+#: exec_cmd.c
+msgid "Stopping server..."
+msgstr "Server wird gestoppt..."

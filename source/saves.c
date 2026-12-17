@@ -1465,14 +1465,23 @@ int ReadVmuCodes(save_entry_t * save)
  *	_count_count:	Pointer to int (set to the number of codes within the ncl)
  * Return:			Returns an array of code_entry, null if failed to load
  */
+// The official Online DB's lists are cached for a day (ONLINE_CACHE_TIMEOUT)
+static int is_official_db(const char* url)
+{
+	return (apollo_config.online_opt == 0 && strncmp(url, ONLINE_URL, strlen(ONLINE_URL)) == 0);
+}
+
 int ReadOnlineSaves(save_entry_t * game)
 {
 	code_entry_t* item;
 	option_value_t* optval;
 	char path[256];
-	snprintf(path, sizeof(path), APOLLO_LOCAL_CACHE "%s.txt", game->title_id);
+	// Other databases (FTP, a LAN host, a custom URL) get their own file, and no caching
+	int official = is_official_db(game->path);
 
-	if (apollo_config.online_opt == 0 && file_exists(path) == SUCCESS && strcmp(apollo_config.save_db, ONLINE_URL) == 0)
+	snprintf(path, sizeof(path), APOLLO_LOCAL_CACHE "%s.%s", game->title_id, official ? "txt" : "url");
+
+	if (official && file_exists(path) == SUCCESS)
 	{
 		struct stat stats;
 		stat(path, &stats);
@@ -1596,6 +1605,10 @@ int ReadBackupCodes(save_entry_t * bup)
 		cmd = _createCmdCode(PATCH_COMMAND, CHAR_ICON_NET " ", _("URL link Downloader (http, https, ftp, ftps)"), CMD_URL_DOWNLOAD);
 		list_append(bup->codes, cmd);
 		cmd = _createCmdCode(PATCH_COMMAND, CHAR_ICON_NET " ", _("Local Web Server (full system access)"), CMD_NET_WEBSERVER);
+		list_append(bup->codes, cmd);
+		cmd = _createCmdCode(PATCH_COMMAND, CHAR_ICON_NET " ", _("LAN Save Sharing: Connect to a host"), CMD_NET_LAN_CONNECT);
+		list_append(bup->codes, cmd);
+		cmd = _createCmdCode(PATCH_COMMAND, CHAR_ICON_NET " ", _("LAN Save Sharing: Start host mode"), CMD_NET_LAN_HOST);
 		list_append(bup->codes, cmd);
 		cmd = _createCmdCode(PATCH_COMMAND, CHAR_ICON_NET " ", _("Toggle Web Browser history"), CMD_BROWSER_HISTORY);
 		list_append(bup->codes, cmd);
@@ -2283,9 +2296,12 @@ static void _ReadOnlineListEx(const char* urlPath, uint16_t flag, list_t *list)
 	save_entry_t *item;
 	char path[256];
 
-	snprintf(path, sizeof(path), APOLLO_LOCAL_CACHE "%04X_games.txt", flag);
+	// Other databases (FTP, a LAN host, a custom URL) get their own file, and no caching
+	int official = is_official_db(urlPath);
 
-	if (apollo_config.online_opt == 0 && file_exists(path) == SUCCESS && strcmp(apollo_config.save_db, ONLINE_URL) == 0)
+	snprintf(path, sizeof(path), APOLLO_LOCAL_CACHE "%04X_games.%s", flag, official ? "txt" : "url");
+
+	if (official && file_exists(path) == SUCCESS)
 	{
 		struct stat stats;
 		stat(path, &stats);

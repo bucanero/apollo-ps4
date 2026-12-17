@@ -1212,3 +1212,71 @@ msgstr "変更を適用"
 #: menu_main.c
 msgid "Error! Couldn't save changes to:"
 msgstr "エラー!変更を保存できませんでした:"
+
+#: saves.c
+msgid "LAN Save Sharing: Connect to a host"
+msgstr "LANセーブデータ共有：ホストに接続"
+
+#: saves.c
+msgid "LAN Save Sharing: Start host mode"
+msgstr "LANセーブデータ共有：ホストモードを開始"
+
+#: exec_cmd.c
+msgid "Sharing saves on the LAN."
+msgstr "LANでセーブデータを共有しています。"
+
+#: exec_cmd.c
+msgid "Host IP:"
+msgstr "ホストIP:"
+
+#: exec_cmd.c
+msgid "Other Apollo apps can now connect to this system."
+msgstr "他のApolloアプリからこのシステムに接続できます。"
+
+#: exec_cmd.c
+msgid "Select a host"
+msgstr "ホストを選択"
+
+#: exec_cmd.c
+msgid "Enter host IP manually"
+msgstr "ホストIPを手動で入力"
+
+#: exec_cmd.c
+msgid "Enter the host's IP address"
+msgstr "ホストのIPアドレスを入力"
+
+#: exec_cmd.c
+msgid "Error! Invalid IP address:"
+msgstr "エラー!無効なIPアドレス:"
+
+#: exec_cmd.c
+msgid "Error! The host isn't answering:"
+msgstr "エラー!ホストが応答しません:"
+
+#: dialog.c
+msgid "OK"
+msgstr "OK"
+
+#: dialog.c
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: exec_cmd.c
+msgid "Error! No network connection"
+msgstr "エラー!ネットワークに接続されていません"
+
+#: exec_cmd.c
+msgid "Searching for hosts..."
+msgstr "ホストを検索中..."
+
+#: exec_cmd.c
+msgid "Connecting..."
+msgstr "接続中..."
+
+#: exec_cmd.c
+msgid "Reading saves..."
+msgstr "セーブデータを読み込み中..."
+
+#: exec_cmd.c
+msgid "Stopping server..."
+msgstr "サーバーを停止中..."

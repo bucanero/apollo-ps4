@@ -2178,6 +2178,10 @@ list_t * ReadUsbList(const char* userPath)
 	list_t *list;
 	char path[64];
 
+	// an empty path is no source (none found, or none picked)
+	if (!userPath[0])
+		return NULL;
+
 	list = list_alloc();
 
 	item = _createSaveEntry(SAVE_FLAG_PS4, CHAR_ICON_COPY " ", _("Bulk Save Management"));

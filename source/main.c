@@ -424,40 +424,102 @@ static int LoadSounds(void* data)
 	return 0;
 }
 
-void update_usb_path(char* path)
+// The USB Saves source picked this session, when the setting is Auto-detect
+// (-1: none; MAX_USB_DEVICES: Fake USB)
+static int usb_pick = -1;
+
+static void usb_source_path(int dev, char* path)
 {
-	if (apollo_config.usb_dev < MAX_USB_DEVICES)
-	{
-		sprintf(path, USB_PATH, apollo_config.usb_dev);
-		return;
-	}
+	if (dev < MAX_USB_DEVICES)
+		sprintf(path, USB_PATH, dev);
+	else
+		strcpy(path, FAKE_USB_PATH);
+}
 
-	if (apollo_config.usb_dev == MAX_USB_DEVICES)
-	{
-		sprintf(path, FAKE_USB_PATH);
-		return;
-	}
+// A USB drive is found if a file can be written to it (its /mnt/usbN/ folder
+// can be there with no drive); Fake USB if its folder is there
+static int usb_source_found(int dev)
+{
+	char path[256];
 
-	for (int i = 0; i < MAX_USB_DEVICES; i++)
-	{
-		sprintf(path, USB_PATH ".apollo", i);
+	usb_source_path(dev, path);
+	if (dev == MAX_USB_DEVICES)
+		return (dir_exists(path) == SUCCESS);
 
-		FILE *fp = fopen(path, "w");
-		if (!fp)
+	strcat(path, ".apollo");
+	FILE *fp = fopen(path, "w");
+	if (!fp)
+		return 0;
+
+	fclose(fp);
+	remove(path);
+	return 1;
+}
+
+// The source the USB Saves list reads, as Settings names it ("USB 1", "Fake USB")
+const char* usb_source_name(void)
+{
+	int dev = (apollo_config.usb_dev <= MAX_USB_DEVICES) ? apollo_config.usb_dev : usb_pick;
+
+	return (dev < 0) ? NULL : menu_options[3].options[dev];
+}
+
+// Forget the source picked this session (Settings changed it)
+void reset_usb_source(void)
+{
+	usb_pick = -1;
+}
+
+/*
+ * The USB Saves list is opened with no list loaded (the first time, or after
+ * Settings changed the source), or refreshed. A source set in Settings is
+ * read as it is; with Auto-detect, the sources found are offered when there
+ * are several, and the one found is read when there's one. Returns 0 if the
+ * user cancelled.
+ */
+int select_usb_source(void)
+{
+	const char* opts[MAX_USB_DEVICES + 2];
+	int devs[MAX_USB_DEVICES + 1];
+	int count = 0, pick;
+
+	if (apollo_config.usb_dev <= MAX_USB_DEVICES)
+		return 1;
+
+	for (int i = 0; i <= MAX_USB_DEVICES; i++)
+	{
+		if (!usb_source_found(i))
 			continue;
 
-		fclose(fp);
-		remove(path);
-		*strrchr(path, '.') = 0;
-
-		return;
+		devs[count] = i;
+		opts[count++] = menu_options[3].options[i];
 	}
+	opts[count] = NULL;
 
-	sprintf(path, FAKE_USB_PATH);
-	if (dir_exists(path) == SUCCESS)
-		return;
+	if (count > 1)
+	{
+		int sel = show_multi_dialog(opts, _("USB Saves Source"));
 
+		if (sel < 0)
+			return 0;
+
+		pick = devs[sel];
+	}
+	else
+		pick = count ? devs[0] : -1;
+
+	usb_pick = pick;
+	return 1;
+}
+
+void update_usb_path(char* path)
+{
 	path[0] = 0;
+
+	if (apollo_config.usb_dev <= MAX_USB_DEVICES)
+		usb_source_path(apollo_config.usb_dev, path);
+	else if (usb_pick >= 0)
+		usb_source_path(usb_pick, path);
 }
 
 void update_hdd_path(char* path)

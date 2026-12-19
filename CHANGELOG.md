@@ -4,8 +4,15 @@ All notable changes to the `apollo-ps4` project will be documented in this file.
 
 ## [Unreleased]()
 
+---
+
+## [v2.5.0](https://github.com/bucanero/apollo-ps4/releases/tag/v2.5.0) - 2026-12-25
+
 ### Added
 
+* LAN Save Sharing (Network Tools): copy saves between Apollo apps on the same network (PS2, PS3, PS4, PSP, Vita and Dreamcast)
+  - "LAN Save Sharing: Start host mode" shares this system's PS4 saves (HDD and USB), and the PS2, PS1 and DC saves in its virtual memory cards, with the other Apollo apps, and shows the host's IP address
+  - "LAN Save Sharing: Connect to a host" finds the hosts on the network, and lists the host's PS4, PS2, PS1 and DC saves to download, like the Online Database
 * Apply cheat codes to saves inside Virtual Memory Cards (PS1, PS2, Dreamcast)
   - New `Apply Changes` option on VMC saves
   - Codes that target a different save file of the same game are disabled
@@ -26,10 +33,13 @@ All notable changes to the `apollo-ps4` project will be documented in this file.
 * Title IDs using `P` as separator (e.g. `SCPSP10052`) on PS1 and PS2 VMCs
 * Hex Editor no longer opens empty files
 * Centered text with button icons, such as the footer help, was shifted to the right
+* Older HDD saves without the `sdimg_` prefix couldn't be mounted
+* FTP and Online Database URLs are shown on screen without the user name and password
 
 ### Misc
 
-* Add missing translation strings (`Open`, `Filter`, `Apply Changes`, `Error! Couldn't save changes to:`)
+* Text is drawn from a single font texture (atlas), for faster screen updates
+* Add missing translation strings (`Open`, `Filter`, `Apply Changes`, `Error! Couldn't save changes to:`, LAN Save Sharing)
 
 ---
 

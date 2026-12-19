@@ -63,6 +63,9 @@ static void set_curl_opts(CURL* curl)
 	curl_easy_setopt(curl, CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_2);
 	// Set timeout for the connection to build
 	curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 10L);
+	// Give up on a server that stops sending (less than 1 byte/s for 30 seconds)
+	curl_easy_setopt(curl, CURLOPT_LOW_SPEED_LIMIT, 1L);
+	curl_easy_setopt(curl, CURLOPT_LOW_SPEED_TIME, 30L);
 	// Follow redirects (?)
 	curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
 	// maximum number of redirects allowed

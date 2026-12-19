@@ -21,6 +21,7 @@
 #include "ps1card.h"
 #include "dccard.h"
 #include "svpng.h"
+#include "lan_host.h"
 
 static char host_buf[256];
 
@@ -885,6 +886,164 @@ static void enableWebServer(web_handler_t handler, void* data, int port)
 		web_server_stop();
 	}
 	else show_message(_("Error starting Web Server!"));
+}
+
+static void* orbis_host_callback(int id, uint32_t* size);
+
+static void hostSavesLAN(void)
+{
+	char sys_name[64];
+	int ps4, ps2, ps1, dc, ok;
+	OrbisNetCtlInfo info;
+
+	memset(&info, 0, sizeof(info));
+	if (sceNetCtlGetInfo(ORBIS_NET_CTL_INFO_IP_ADDRESS, &info) < 0 || !info.ip_address[0])
+	{
+		show_message("%s", _("Error! No network connection"));
+		return;
+	}
+
+	snprintf(sys_name, sizeof(sys_name), "%s", (char*) orbis_host_callback(APOLLO_HOST_SYS_NAME, NULL));
+
+	init_loading_screen(_("Reading saves..."));
+	ok = lan_host_start(sys_name);
+	stop_loading_screen();
+
+	if (!ok)
+	{
+		show_message("%s", _("Error starting Web Server!"));
+		return;
+	}
+
+	lan_host_count(&ps4, &ps2, &ps1, &dc);
+	LOG("LAN host on http://%s:8080/db/", info.ip_address);
+	show_message("%s\n%s %s\n\nPS4: %d  PS2: %d  PS1: %d  DC: %d\n\n%s\n%s",
+		_("Sharing saves on the LAN."), _("Host IP:"), info.ip_address, ps4, ps2, ps1, dc,
+		_("Other Apollo apps can now connect to this system."), _("Press OK to stop the Server."));
+
+	init_loading_screen(_("Stopping server..."));
+	lan_host_stop();
+	stop_loading_screen();
+}
+
+// Asks for the IP of a host that discovery didn't find, prefilled with this
+// system's subnet ("192.168.1."). The port and path are always the standard
+// ones (see lan_host_url_ip). Returns 1 with the IP, as a.b.c.d, in `ip`.
+static int ask_host_ip(char* ip, size_t len)
+{
+	char text[32] = "", url[64];
+	unsigned int a, b, c, d;
+	char* dot;
+
+	if (lan_local_ip(text, sizeof(text)) && (dot = strrchr(text, '.')) != NULL)
+		dot[1] = 0;
+	else
+		text[0] = 0;
+
+	if (!osk_dialog_get_text(_("Enter the host's IP address"), text, sizeof(text)))
+		return 0;
+
+	if (!lan_host_url_ip(text, url, sizeof(url)) || sscanf(text, "%u.%u.%u.%u", &a, &b, &c, &d) != 4)
+	{
+		show_message("%s\n%s", _("Error! Invalid IP address:"), text);
+		return 0;
+	}
+
+	snprintf(ip, len, "%u.%u.%u.%u", a, b, c, d);
+	return 1;
+}
+
+#define LAN_MAX_HOSTS   8
+
+// Finds the Apollo hosts on the LAN and lets the user pick one. The menu then
+// opens the Online DB on that host (see lan_connect_request).
+static void connectLAN(void)
+{
+	lan_disc_host_t hosts[LAN_MAX_HOSTS];
+	char labels[LAN_MAX_HOSTS][128];
+	const char* opts[LAN_MAX_HOSTS + 2];
+	char sys_name[64], url[256], ip[16];
+	int n, sel, ok, port = LAN_HOST_PORT;
+
+	snprintf(sys_name, sizeof(sys_name), "%s", (char*) orbis_host_callback(APOLLO_HOST_SYS_NAME, NULL));
+
+	init_loading_screen(_("Searching for hosts..."));
+	n = lan_find_hosts(sys_name, hosts, LAN_MAX_HOSTS);
+	stop_loading_screen();
+
+	if (n < 0)
+	{
+		show_message("%s", _("Error! No network connection"));
+		return;
+	}
+
+	for (int i = 0; i < n; i++)
+	{
+		char name[64] = "", plat[8] = "?";
+
+		lan_disc_get_field(hosts[i].info, "name", name, sizeof(name));
+		lan_disc_get_field(hosts[i].info, "plat", plat, sizeof(plat));
+		LOG("[LAN client] %s: %s", hosts[i].ip, hosts[i].info);
+
+		if (name[0])
+			snprintf(labels[i], sizeof(labels[i]), "%s  -  %.40s (%s)", hosts[i].ip, name, plat);
+		else
+			snprintf(labels[i], sizeof(labels[i]), "%s  (%s)", hosts[i].ip, plat);
+		opts[i] = labels[i];
+	}
+	opts[n] = _("Enter host IP manually");
+	opts[n + 1] = NULL;
+
+	// the list always ends with "Enter host IP manually": with no host found
+	// (discovery blocked on this network: AP or client isolation, a guest
+	// network...) it's the only option
+	sel = show_multi_dialog(opts, _("Select a host"));
+
+	if (sel < 0)
+		return;
+
+	// the last option: a host's IP, typed in
+	if (sel == n)
+	{
+		if (!ask_host_ip(ip, sizeof(ip)) || !lan_host_url_ip(ip, url, sizeof(url)))
+			return;
+		port = LAN_HOST_PORT;
+	}
+	else
+	{
+		char p[8] = "8080";
+
+		lan_disc_get_field(hosts[sel].info, "port", p, sizeof(p));
+		port = atoi(p);
+		snprintf(ip, sizeof(ip), "%s", hosts[sel].ip);
+		if (!lan_host_url(&hosts[sel], url, sizeof(url)))
+			return;
+	}
+
+	if (strlen(url) >= sizeof(lan_db_url))
+		return;
+
+	// a system that answers discovery may still not serve saves (another
+	// program on the port, a firewall): check before leaving this menu
+	init_loading_screen(_("Connecting..."));
+	{
+		// a short TCP connect first: some systems' HTTP downloads can't time
+		// out while connecting (PS3: curl's sockets stay blocking)
+		ok = lan_disc_tcp_check(ip, port, 3000) &&
+			http_download(url, "", APOLLO_LOCAL_CACHE "lanhost.html", 0);
+	}
+	stop_loading_screen();
+	unlink_secure(APOLLO_LOCAL_CACHE "lanhost.html");
+
+	if (!ok)
+	{
+		show_message("%s\n%s", _("Error! The host isn't answering:"), url);
+		return;
+	}
+
+	LOG("[LAN client] connecting to %s", url);
+	strcpy(lan_db_url, url);
+	lan_connect_request = 1;
 }
 
 static void copyAllSavesUSB(const save_entry_t* save, const char* dst_path, int all)
@@ -2043,6 +2202,16 @@ void execCodeCommand(code_entry_t* code, const char* codecmd)
 
 		case CMD_NET_WEBSERVER:
 			enableWebServer(web_simple_handler, NULL, 8080);
+			code->activated = 0;
+			break;
+
+		case CMD_NET_LAN_HOST:
+			hostSavesLAN();
+			code->activated = 0;
+			break;
+
+		case CMD_NET_LAN_CONNECT:
+			connectLAN();
 			code->activated = 0;
 			break;
 

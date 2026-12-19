@@ -2,7 +2,11 @@
 #include <stdarg.h>
 #include <string.h>
 #include <stdbool.h>
+#include <mini18n.h>
 #include "menu.h"
+#include "saves.h"
+#include "libfont.h"
+#include "orbisPad.h"
 
 #include <orbis/libkernel.h>
 #include <orbis/CommonDialog.h>
@@ -68,6 +72,72 @@ int show_dialog(int tdialog, const char * format, ...)
     sceMsgDialogTerminate();
 
     return (result.buttonId == ORBIS_MSG_DIALOG_BUTTON_ID_YES);
+}
+
+#define LIST_DIALOG_WIDTH       1600
+#define LIST_DIALOG_LINE        60
+
+/*
+ * A list to pick from (as in apollo-ps2): `options` is NULL terminated. Up and
+ * down move, X picks, O cancels. Returns the index picked, or -1.
+ */
+int show_multi_dialog(const char** options, const char* msg)
+{
+    int sel = 0, count = 0;
+
+    while (options[count])
+        count++;
+
+    if (!count)
+        return -1;
+
+    SDL_Rect rect = { (SCREEN_WIDTH - LIST_DIALOG_WIDTH) / 2, 0, LIST_DIALOG_WIDTH, 120 + count * LIST_DIALOG_LINE + 90 };
+    rect.y = (SCREEN_HEIGHT - rect.h) / 2;
+
+    for (;;)
+    {
+        orbisPadUpdate();
+        if (orbisPadGetButtonPressed(ORBIS_PAD_BUTTON_CIRCLE))
+            return -1;
+
+        if (orbisPadGetButtonPressed(ORBIS_PAD_BUTTON_CROSS))
+            return sel;
+
+        if (orbisPadGetButtonPressed(ORBIS_PAD_BUTTON_UP) && sel > 0)
+            sel--;
+
+        if (orbisPadGetButtonPressed(ORBIS_PAD_BUTTON_DOWN) && sel + 1 < count)
+            sel++;
+
+        SDL_RenderClear(renderer);
+        DrawBackgroundTexture(0, 0xFF);
+
+        SDL_SetRenderDrawColor(renderer, 0xA0, 0xA0, 0xA0, SDL_ALPHA_OPAQUE);
+        SDL_RenderFillRect(renderer, &rect);
+        DrawTexture(&menu_textures[help_png_index], rect.x + 4, rect.y + 4, 0, rect.w - 8, rect.h - 8, 0xFFFFFF00 | 0xFF);
+
+        SetFontSize(APP_FONT_SIZE_SELECTION);
+        SetFontColor(APP_FONT_COLOR | 0xFF, 0);
+        SetFontAlign(FONT_ALIGN_SCREEN_CENTER);
+        DrawString(0, rect.y + 30, msg);
+
+        SetFontSize(APP_FONT_SIZE_SUBTEXT);
+        for (int i = 0; i < count; i++)
+        {
+            int y = rect.y + 120 + i * LIST_DIALOG_LINE;
+
+            if (i == sel)
+                // as tall as the menus' selection bars, which fit a line of text
+                DrawTexture(&menu_textures[mark_line_png_index], rect.x, y, 0, rect.w, menu_textures[mark_line_png_index].height * 2, 0xFFFFFF00 | 0xFF);
+
+            DrawString(0, y, options[i]);
+        }
+
+        DrawFormatString(0, rect.y + rect.h - 60, "%c %s   %c %s", CHAR_BTN_X, _("OK"), CHAR_BTN_O, _("Cancel"));
+        SetFontAlign(FONT_ALIGN_LEFT);
+
+        SDL_RenderPresent(renderer);
+    }
 }
 
 void init_progress_bar(const char* msg)

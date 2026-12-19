@@ -1212,3 +1212,71 @@ msgstr "Változások alkalmazása"
 #: menu_main.c
 msgid "Error! Couldn't save changes to:"
 msgstr "Hiba! Nem sikerült menteni a változásokat ide:"
+
+#: saves.c
+msgid "LAN Save Sharing: Connect to a host"
+msgstr "LAN mentésmegosztás: Csatlakozás egy gazdagéphez"
+
+#: saves.c
+msgid "LAN Save Sharing: Start host mode"
+msgstr "LAN mentésmegosztás: Gazdagép mód indítása"
+
+#: exec_cmd.c
+msgid "Sharing saves on the LAN."
+msgstr "Mentések megosztása a LAN-on."
+
+#: exec_cmd.c
+msgid "Host IP:"
+msgstr "Gazdagép IP:"
+
+#: exec_cmd.c
+msgid "Other Apollo apps can now connect to this system."
+msgstr "Más Apollo alkalmazások most már csatlakozhatnak ehhez a rendszerhez."
+
+#: exec_cmd.c
+msgid "Select a host"
+msgstr "Válassz gazdagépet"
+
+#: exec_cmd.c
+msgid "Enter host IP manually"
+msgstr "Gazdagép IP-címének kézi megadása"
+
+#: exec_cmd.c
+msgid "Enter the host's IP address"
+msgstr "Add meg a gazdagép IP-címét"
+
+#: exec_cmd.c
+msgid "Error! Invalid IP address:"
+msgstr "Hiba! Érvénytelen IP-cím:"
+
+#: exec_cmd.c
+msgid "Error! The host isn't answering:"
+msgstr "Hiba! A gazdagép nem válaszol:"
+
+#: dialog.c
+msgid "OK"
+msgstr "OK"
+
+#: dialog.c
+msgid "Cancel"
+msgstr "Mégse"
+
+#: exec_cmd.c
+msgid "Error! No network connection"
+msgstr "Hiba! Nincs hálózati kapcsolat"
+
+#: exec_cmd.c
+msgid "Searching for hosts..."
+msgstr "Gazdagépek keresése..."
+
+#: exec_cmd.c
+msgid "Connecting..."
+msgstr "Csatlakozás..."
+
+#: exec_cmd.c
+msgid "Reading saves..."
+msgstr "Mentések olvasása..."
+
+#: exec_cmd.c
+msgid "Stopping server..."
+msgstr "Szerver leállítása..."

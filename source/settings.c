@@ -123,6 +123,7 @@ static void usb_callback(int sel)
 	extern save_list_t usb_saves;
 
 	apollo_config.usb_dev = sel;
+	reset_usb_source();
 
 	// USB Saves keeps its list: drop it, so the new source is read next time
 	if (usb_saves.list)

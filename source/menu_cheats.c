@@ -509,6 +509,12 @@ static void get_subtitle(int type, size_t count, char* sub)
     switch (type)
     {
         case MENU_USB_SAVES:
+            if (usb_source_name())
+            {
+                sprintf(sub, "%zu %s (%s)", count -1, _("Saves"), usb_source_name());
+                break;
+            }
+            // fall through
         case MENU_HDD_SAVES:
             sprintf(sub, "%zu %s", count -1, _("Saves"));
             break;
